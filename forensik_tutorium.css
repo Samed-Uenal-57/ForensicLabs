@@ -1137,3 +1137,80 @@ img {
         }
 
         
+.artefakte-cat{
+    margin-left: 1rem;
+    border: 1px;
+    border-top: 5px;
+    border-style: solid;
+    border-radius: 1rem;
+}
+
+.artefakte-cat > h1{
+    border-radius: .5rem;
+    color: white;
+    margin: 0;
+    padding: 0px 0px 4px 4px;
+}
+
+.artefakte-cat-application-execution{
+    border-color: red;
+    background: linear-gradient(90deg, #ff000040 0% , #ff000030 33%, #ff000020 66%, #ff000010 100%);
+}
+
+.artefakte-cat-application-execution > h1{
+    background-color: red;
+}
+
+.artefakte-cat-application-execution > div > div > h2{
+    text-align: center;
+    color: red;
+}
+
+.artefakte-cat-file-and-folder-opening{
+    border-color: lime;
+    background: linear-gradient(90deg, #00ff0040 0% , #00ff0030 33%, #00ff0020 66%, #00ff0010 100%);
+}
+
+.artefakte-cat-file-and-folder-opening > h1{
+    background-color: lime;
+}
+
+.artefakte-cat-file-and-folder-opening > div > div > h2{
+    text-align: center;
+    color: lime;
+}
+
+.artefakte-sub-container{
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+}
+
+.artefakte-sub.artefact-used > h2 {
+    background-color: #ffff0099;
+}
+
+.artefakte-sub.artefact-hidden > .artefakte-sub-location, .artefakte-sub.artefact-hidden > .artefakte-sub-interpretation, .artefakte-sub.artefact-hidden > button > p:last-child{
+    display: none;
+}
+
+.artefakte-sub:not(.artefact-hidden) > button > p:first-child{
+    display: none;
+}
+
+.artefakte-sub-location{
+    margin-top: 4px;
+}
+
+.artefakte-sub-location strong{
+    overflow-wrap: break-word;
+}
+
+.artefakte-sub-interpretation{
+    margin-top: 4px;
+}
+
+.artefakte-sub{
+    margin-left: 1rem;
+    margin-right: 1rem;
+}

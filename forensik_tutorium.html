@@ -220,7 +220,240 @@
                 <h2><i class="fa-solid fa-box-open"></i> 3. Artefakte</h2>
                 <p>Platzhalter für die Beschreibung, Einordnung und Auswertung relevanter Artefakte.</p>
             </div>
-            <div class="placeholderCard"><h3>Platzhalter: Artefakt-Übersicht</h3><p>Inhalt folgt.</p></div>
+            <div class="artefakte-main">
+                <h1>Beweismittel für</h1>
+                <div class="artefakte-cat artefakte-cat-application-execution">
+                    <h1>Ausführung einer Anwendung</h1>
+                    <div class="artefakte-sub-container">
+                        <div class="artefakte-sub artefact-hidden">
+                            <h2>Nutzung der Funktionen der Taskleiste</h2>
+                            <div class="artefakte-sub-description">
+                                <h3>Beschreibung</h3>
+                                <p>„FeatureUsage“ erfasst, wie ein Benutzer mit der Taskleiste interagiert hat</p>
+                            </div>
+                            <div class="artefakte-sub-location">
+                                <h3>Fundort</h3>
+                                <strong>NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\FeatureUsage</strong>
+                            </div>
+                            <div class="artefakte-sub-interpretation">
+                                <h3>Interpretation</h3>
+
+                                <ul>
+                                    <li>Erfasst ausschließlich GUI-Anwendungen</li>
+                                    <li>Enthält keine Zeitstempel</li>
+                                    <li><strong>AppLaunch</strong> erfasst Daten ausschließlich für angeheftete Anwendungen und zeigt so, inwieweit der Nutzer mit der Anwendung vertraut ist.<br> - Die Daten bleiben auch nach dem Entfernen der App aus der Leiste erhalten</li>
+                                    <li><strong>AppSwitched</strong> erfasst, wie oft der Fokus auf eine Anwendung liegt<br> - Nicht an angeheftete Anwendungen gebunden</li>
+                                </ul>
+                            </div>
+                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
+                        </div>
+                        <div class="artefakte-sub artefact-hidden">
+                            <h2>Jump Lists</h2>
+                            <div class="artefakte-sub-description">
+                                <h3>Beschreibung</h3>
+                                <p>Mit Windows Jump Lists können Benutzer über die Taskleiste auf häufig oder kürzlich verwendete Elemente der jeweiligen Anwendung zugreifen. Sie zeigen nicht nur kürzlich aufgerufene Dateien an, sondern erkennen auch, welche Anwendungen gerade ausgeführt werden und auf welche Elemente über diese Anwendungen zugegriffen wurde.</p>
+                            </div>
+                            <div class="artefakte-sub-location">
+                                <h3>Fundort</h3>
+                                <strong>%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Recent\AutomaticDestinations</strong>
+                            </div>
+                            <div class="artefakte-sub-interpretation">
+                                <h3>Interpretation</h3>
+
+                                <ul>
+                                    <li>Jede Jump-List-Datei wird nach einer Anwendungs-ID (AppID) benannt. Liste von Jump List IDs -> https://dfir.to/EZJumpList</li>
+                                    <li>Automatic Jump List Creation Time = Zeitpunkt, zu dem ein Objekt zum ersten Mal von der Anwendung geöffnet wurde.</li>
+                                    <li>Automatic Jump List Modification Time = das letzte Mal dass die Anwendung ein Objekt geöffnet.</li>
+                                </ul>
+                            </div>
+                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
+                        </div>
+                        <div class="artefakte-sub artefact-hidden">
+                            <h2>Last Visited MRU</h2>
+                            <div class="artefakte-sub-description">
+                                <h3>Beschreibung</h3>
+                                <p>Erfasst die vom Benutzer verwendeten Anwendungen sowie den Speicherort der zuletzt von der Anwendung aufgerufenen Datei.</p>
+                            </div>
+                            <div class="artefakte-sub-location">
+                                <h3>Fundort</h3>
+                                <strong>NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU</strong>
+                            </div>
+                            <div class="artefakte-sub-interpretation">
+                                <h3>Interpretation</h3>
+                                <p>Aus diesem Schlüssel entnehmen wir zwei wichtige Informationen:<br>vom Benutzer ausgeführte Anwendungen und der letzte Ort im Dateisystem, mit dem diese Anwendungen interagiert haben. Interessante und versteckte Verzeichnisse werden oft über diesen Registrierungsschlüssel identifiziert.</p>
+                            </div>
+                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
+                        </div>
+                        <div class="artefakte-sub artefact-hidden">
+                            <h2>BAM/DAM</h2>
+                            <div class="artefakte-sub-description">
+                                <h3>Beschreibung</h3>
+                                <p>Der Windows-Hintergrund-/Desktop-Aktivitätsmoderator (BAM/DAM) wird vom Windows-Energieverwaltungssubsystem verwaltet. Diese Dienste erfassen anhand von SIDs die zuletzt ausgeführten Anwendungen für jeden einzelnen Benutzer.</p>
+                            </div>
+                            <div class="artefakte-sub-location">
+                                <h3>Fundort</h3>
+                                <strong>SYSTEM\CurrentControlSet\Services\bam\State\UserSettings\{SID}\State</strong>
+                            </div>
+                            <div class="artefakte-sub-interpretation">
+                                <h3>Interpretation</h3>
+
+                                <ul>
+                                    <li>Zeigt den vollständigen Pfad der ausgeführten Datei sowie Datum und Uhrzeit der letzten Ausführung an</li>
+                                    <li>In der Regel stehen Daten für bis zu einer Woche zur Verfügung</li>
+                                    <li>Möglicherweise werden nicht alle ausführbaren Dateien erfasst, die in diesem Zeitraum ausgeführt wurden.</li>
+                                </ul>
+                            </div>
+                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
+                        </div>
+                        <div class="artefakte-sub artefact-hidden">
+                            <h2>CapabilityAccessManager</h2>
+                            <div class="artefakte-sub-description">
+                                <h3>Beschreibung</h3>
+                                <p>Zeichnet die Nutzung des Mikrofons, der Kamera, der Standortdaten und anderer anwendungsspezifischer Einstellungen durch die App auf.</p>
+                            </div>
+                            <div class="artefakte-sub-location">
+                                <h3>Fundort</h3>
+                                <ul>
+                                    <li><strong>SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore</strong></li>
+                                    <li><strong>NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore</strong></li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-interpretation">
+                                <h3>Interpretation</h3>
+                                <ul>
+                                    <li><strong>LastUsedTimeStart</strong> und <strong>LastUsedTimeStop</strong> erfassen die Zeiten der letzten Sitzung</li>
+                                    <li>Der Schlüssel „NonPackaged“ erfasst Anwendungen, die nicht von Microsoft stammen</li>
+                                </ul>
+                            </div>
+                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
+                        </div>
+                        <div class="artefakte-sub artefact-hidden">
+                            <h2>Über das Dialogfeld „Ausführen“ ausgeführte Befehle</h2>
+                            <div class="artefakte-sub-description">
+                                <h3>Beschreibung</h3>
+                                <p>Für jeden Benutzer wird ein Verlauf der erfolgreich ausgeführten Befehle gespeichert, die in das Dialogfeld „Ausführen“ eingegeben wurden. Dieses Dialogfeld lässt sich über die Tastenkombination Windows+R aufrufen.</p>
+                            </div>
+                            <div class="artefakte-sub-location">
+                                <h3>Fundort</h3>
+                                <strong>NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU</strong>
+                            </div>
+                            <div class="artefakte-sub-interpretation">
+                                <h3>Interpretation</h3>
+                                <ul>
+                                    <li>Da es sich um einen MRU-Schlüssel handelt, wird die zeitliche Reihenfolge über den Wert „MRUListEx“ festgelegt.</li>
+                                    <li>Elemente, die über die Taskleisten-Suche ausgeführt werden, werden in diesem Artefakt nicht aufgeführt</li>
+                                </ul>
+                            </div>
+                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
+                        </div>
+                        <div class="artefakte-sub artefact-hidden">
+                            <h2>System Resource Usage Monitor (SRUM)</h2>
+                            <div class="artefakte-sub-description">
+                                <h3>Beschreibung</h3>
+                                <p>SRUM protokolliert die Systemleistung der letzten bis zu ca. 60 Tage, einschließlich der ausgeführten Anwendungen, der verantwortlichen Benutzerkonten, der Netzwerkverbindungen sowie der pro Anwendung gesendeten und empfangenen Bytes.</p>
+                            </div>
+                            <div class="artefakte-sub-location">
+                                <h3>Fundort</h3>
+                                <ul>
+                                    <li><strong>C:\Windows\System32\SRU\SRUDB.dat</strong></li>
+                                    <li><strong>SOFTWARE\Microsoft\Windows NT\CurrentVersion\SRUM\Extensions</strong> <br> - Extensions subkeys can be used to identify the SRUM database table names</li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-interpretation">
+                                <h3>Interpretation</h3>
+
+                                <ul>
+                                    <li>SRUDB.dat ist eine Datenbank der „Extensible Storage Engine“</li>
+                                    <li>Drei Tabellen in der Datei „SRUDB.dat“ sind besonders wichtig:<br>
+                                        - {973F5D5C-1D90-4944-BE8E-24B94231A174} = Network Data Usage <br>
+                                        - {d10ca2fe-6fcf-4f6d-848e-b2e99266fa89} = Application Resource Usage <br>
+                                        - {DD6636C4-8929-4683-974E-22C046A43763} = Network Connectivity Usage </li>
+                                    <li>Die Daten werden in regelmäßigen Abständen blockweise in die Datei „SRUDB.dat“ geschrieben. Der gespeicherte Zeitstempel gibt den Zeitpunkt an, zu dem der Eintrag in der Datenbank erfasst wurde, nicht den Zeitpunkt, zu dem die Aktivität stattfand.</li>
+                                </ul>
+                            </div>
+                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
+                        </div>
+                        <div class="artefakte-sub artefact-hidden">
+                            <h2>Prefetch</h2>
+                            <div class="artefakte-sub-description">
+                                <h3>Beschreibung</h3>
+                                <p>Windows Prefetch lädt wichtige Daten für Anwendungen vorab, noch bevor sie benötigt werden. Es überwacht Dateien und Ordner, auf die beim Ausführen einer Anwendung zugegriffen wird, und ordnet sie einer .pf-Datei zu. Eine .pf-Datei wird beim ersten Ausführen einer Anwendung erstellt, sodass bereits ihre bloße Existenz ein Hinweis darauf ist, dass die Anwendung ausgeführt wurde.</p>
+                            </div>
+                            <div class="artefakte-sub-location">
+                                <h3>Fundort</h3>
+                                <ul>
+                                    <li><strong>C:\Windows\Prefetch</strong><br> - Naming format: (exename)-(hash).pf</li>
+                                    <li><strong>SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters</strong><br> - EnablePrefetcher value <br>(0 = disabled; 3 = application launch and boot enabled)</li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-interpretation">
+                                <h3>Interpretation</h3>
+
+                                <ul>
+                                <li>Der Prefetch-Ordner speichert bis zu 1024 .pf-Dateien</li>
+                                    <li>Jede .pf-Datei enthält eingebettete Daten, darunter:<br>
+                                        - Die letzten acht Ausführungszeiten<br>
+                                        - Gesamtanzahl der Ausführungen<br>
+                                        - Dateien und Ordner, auf die das Programm bei seinem letzten Start innerhalb der ersten Sekunden zugegriffen hat</li>
+                                    <li>Erstellungsdatum der .pf-Datei (minus ca. 10 Sekunden) -> Datum/Uhrzeit, zu der die Datei mit diesem Namen und Pfad erstmals ausgeführt wurde</li>
+                                    <li>Datum der letzten Änderung der .pf-Datei (minus ca. 10 Sekunden) -> Datum/Uhrzeit, zu der die Datei mit diesem Namen und Pfad zuletzt ausgeführt wurde</li>
+                                </ul>
+                            </div>
+                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
+                        </div>
+                        <div class="artefakte-sub artefact-hidden">
+                            <h2>UserAssist</h2>
+                            <div class="artefakte-sub-description">
+                                <h3>Beschreibung</h3>
+                                <p>UserAssist zeichnet Metadaten zu den Ausführungen von GUI-basierten Programmen auf.</p>
+                            </div>
+                            <div class="artefakte-sub-location">
+                                <h3>Fundort</h3>
+                                <strong>NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{GUID}\Count</strong>
+                            </div>
+                            <div class="artefakte-sub-interpretation">
+                                <h3>Interpretation</h3>
+                                <ul>
+                                    <li>GUIDs geben die Art der Ausführung an:<br>
+                                        - CEBFF5CD-ACE2-4F4F-9178-9926F41749EA -> Executable File Execution <br>
+                                        - F4E57C4B-2036-45F0-A9AB-443BCFE33D9F -> Shortcut File Execution</li>
+                                    <li>Die Werte sind mit ROT-13 verschlüsselt</li>
+                                    <li>Anwendungspfad, Zeitpunkt der letzten Ausführung, Anzahl der Ausführungen, Fokuszeit und Anzahl der Fokusereignisse</li>
+                                    <li>Nutze die Fokusinformationen, um Trends zu erkennen, nicht um absolute Werte zu ermitteln</li>
+                                </ul>
+                            </div>
+                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="artefakte-cat artefakte-cat-file-and-folder-opening">
+                    <h1>Öffnen von Dateien und Ordnern</h1>
+                    <div class="artefakte-sub artefact-used artefact-hidden">
+                        <h2>Open/Save MRU</h2>
+                        <div class="artefakte-sub-description">
+                            <h3>Beschreibung</h3>
+                            <p>Einfach ausgedrückt erfasst dieser Schlüssel Dateien, die über ein Windows-Shell-Dialogfeld geöffnet oder gespeichert wurden. Dies kann eine große Datenmenge umfassen; viele Anwendungen nutzen das Standarddialogfeld, da es den Benutzern vertraut ist.</p>
+                        </div>
+                        <div class="artefakte-sub-location">
+                            <h3>Fundort</h3>
+                            <strong>NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\OpenSavePIDlMRU</strong>
+                        </div>
+                        <div class="artefakte-sub-interpretation">
+                            <h3>Interpretation</h3>
+
+                            <ul>
+                                <li><strong>Der „*“ Schlüssel</strong> – Zeigt die letzten 20 Dateien beliebiger Dateiendung an (auch ohne Dateiendung), die in einem Öffnen-/Speichern-Dialogfeld eingegeben wurden</li>
+                                <li><strong>.??? (Dreistellige Dateiendung)</strong> – Verfolgt bis zu den letzten 20 Dateien mit dieser bestimmten Dateiendung, die in einem Öffnen-/Speichern-Dialogfeld eingegeben wurden</li>
+                            </ul>
+                        </div>
+                        <div class="artefakte-sub-autopsy">
+                            <h3>anwendung in Autopsy</h3>
+                            <p>erklärung folgt</p>
+                        </div>
+                        <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <section id="chapter-content-exercises" class="chapterSection" hidden>

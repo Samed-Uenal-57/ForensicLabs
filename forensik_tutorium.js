@@ -303,6 +303,15 @@ function answerMftQuestion(button) {
         : 'Nicht ganz. Die MFT kann Hinweise enthalten, speichert aber kein vollständiges Verschiebeprotokoll. Gelöschte Einträge können bis zur Wiederverwendung erhalten bleiben.';
 }
 
+function hideArtefactDetails(button) {
+    if (button.parentNode.classList.contains("artefact-hidden")) {
+        var button_name = button.parentNode.classList.remove("artefact-hidden");
+    } else {
+        var button_name = button.parentNode.classList.add("artefact-hidden");
+    }
+    
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.chapterTab').forEach((button) => {
         button.setAttribute('aria-selected', String(button.id === 'chapter-tab-theory'));
