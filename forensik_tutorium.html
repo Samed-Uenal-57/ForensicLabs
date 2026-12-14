@@ -129,10 +129,12 @@
                 </div>
             </div>
             <div class="autopsyIntro">
-                <p>Open Source Forensik-Tool für die Analyse von Festplatten, Dateisystemen und Mobilgeräten. <br>
+                <p>
+                    Open Source Forensik-Tool für die Analyse von Festplatten, Dateisystemen und Mobilgeräten. <br>
                     Die Analysemethoden sind transparent und wissenschaftlich überprüfbar, was ein entscheidendes Kriterium ist
                     für die Verwendbarkeit von Beweisen vor Gericht. <br>
-                    Autopsy wurde im Jahr 2000 von Brian Carrier entwickelt und durch die Unterstützung von Sleuth Kit Labs erweitert.
+                    Autopsy wurde im Jahr 2000 von Brian Carrier entwickelt und durch die Unterstützung von Sleuth Kit Labs erweitert. <br>
+                    <a href="https://www.autopsy.com/">Link zu Autopsy</a>
                 </p>
             </div>
             <div class="autopsyTitle">
@@ -213,6 +215,61 @@
                 <div><span class="flowNumber">02</span><strong>Ingest analysieren</strong><small>Module und Zeitachsen auswerten</small></div>
                 <i class="fa-solid fa-arrow-right"></i>
                 <div><span class="flowNumber">03</span><strong>Spuren korrelieren</strong><small>Artefakte als Beweise einordnen</small></div>
+            </div>
+            <div class="amberCard">
+                <h3>Hinweis</h3>
+                <p>Autopsy kann nicht zwangsläufig alle Daten und Spuren eines Images erfassen oder auswerten. Welche Inhalte erkannt werden, hängt unter anderem vom Dateisystem und den verfügbaren Analysemodulen ab. <br>
+                    Für bestimmte Auswertungen können zusätzliche Werkzeuge erforderlich sein.</p>
+            </div>
+            <div class="placeholderGrid">
+                <div class="blueCard modulePlaceholder">
+                    <h3>Modul: MFTECmd</h3>
+                    <p>Parser für NTFS Dateisysteme, wie z.B. MFT, UsnJrnl, usw.</p>
+                    <p>Link zum Modul: <a href="https://github.com/EricZimmerman/MFTECmd">MFTECmd</a></p>
+                    <p>Dieses Modul erkennt am Inhalt den Dateityp und extrahiert das Resultat entweder in eine CSV- oder JSON-Datei.</p>
+                    <h3>Wie benutzt man das Modul?</h3>
+                    <p>
+                        Zuerst muss man das Modul herunterladen und danach das Kommandozeilenbefehl öffnen <br>
+                        Jetzt kann man nach der Vorlage gehen: MFTECmd.exe [options] <br>
+                        In unserem Fall: MFTECmd.exe -f "C:Pfad in dem die Datei liegt" --csv "C: Pfad in dem die CSV-Datei gespeichert werden soll" --csvf "Dateiname.csv" <br>
+                        So wird aus der unleserlichen Datei eine CSV-Datei erstellt, die man in Excel öffnen kann. <br>
+                        Jetzt kann man die Daten formatieren und je nach Wunsch sortieren und analysieren.
+                        
+                    </p>
+                </div>
+            </div>
+            <div class="imagePanel">
+                <div class="cardIcon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                <h3>Beispiel: Artefaktanalyse in Autopsy</h3>
+                <p>Am Beispiel von „Operating System Information“ wird ein Artefakt in Autopsy gefunden, ausgewertet und eingeordnet.</p>
+                <div class="stepGrid">
+                    <article class="blueStep">
+                        <span class="stepNumber">01</span>
+                        <h4>Artefakt finden</h4>
+                        <p><strong>Fundstelle in Autopsy:</strong></p>
+                        <p><code>Data Artifacts &gt; Operating System Information</code></p>
+                        <p><strong>Verwendetes Image:</strong> [Name des Images ergänzen]</p>
+                    </article>
+                    <article class="purpleStep">
+                        <span class="stepNumber">02</span>
+                        <h4>Informationen erfassen</h4>
+                        <ul>
+                            <li>Betriebssystem: [Ergebnis ergänzen]</li>
+                            <li>Version oder Build: [Ergebnis ergänzen]</li>
+                            <li>Weitere relevante Angaben: [Ergebnisse ergänzen]</li>
+                        </ul>
+                    </article>
+                    <article class="amberStep">
+                        <span class="stepNumber">03</span>
+                        <h4>Ergebnis einordnen</h4>
+                        <p>[Bedeutung der gefundenen Informationen für die Untersuchung ergänzen]</p>
+                        <p><strong>Beleg:</strong> [Fundstelle oder Screenshot ergänzen]</p>
+                    </article>
+                </div>
+                <figure class="autopsyScreenshotPlaceholder">
+                    <i class="fa-regular fa-image" aria-hidden="true"></i>
+                    <figcaption>Platz für einen Screenshot aus Autopsy</figcaption>
+                </figure>
             </div>
         </section>
 

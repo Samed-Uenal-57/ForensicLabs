@@ -617,6 +617,10 @@ img {
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
 
+.modulePlaceholder {
+    min-height: 8rem;
+}
+
 .scenarioContainer {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
@@ -938,6 +942,27 @@ img {
 
 .imagePanel > p {
     margin-bottom: 1.25rem;
+}
+
+.autopsyScreenshotPlaceholder {
+    align-items: center;
+    aspect-ratio: 16 / 9;
+    background: #ffffff;
+    border: 1px dashed #94a3b8;
+    border-radius: 0.65rem;
+    color: #64748b;
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+    gap: 0.75rem;
+    justify-content: center;
+    margin: 1.25rem auto 0;
+    max-width: 56rem;
+    width: 100%;
+}
+
+.autopsyScreenshotPlaceholder i {
+    font-size: 2rem;
 }
 
 .stepGrid {
