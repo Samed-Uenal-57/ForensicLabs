@@ -280,57 +280,65 @@
             </div>
             <div class="artefakte-main">
                 <h1>Beweismittel für</h1>
-                <div class="artefakte-cat artefakte-cat-application-execution">
-                    <h1>Ausführung einer Anwendung</h1>
+                <div class="artefakte-cat artefakte-cat-file-and-folder-opening">
+                    <h1>Öffnen von Dateien und Ordnern</h1>
                     <div class="artefakte-sub-container">
                         <div class="artefakte-sub artefact-hidden">
-                            <h2>Nutzung der Funktionen der Taskleiste</h2>
+                            <h2>Open/Save MRU</h2>
                             <div class="artefakte-sub-description">
                                 <h3>Beschreibung</h3>
-                                <p>„FeatureUsage“ erfasst, wie ein Benutzer mit der Taskleiste interagiert hat</p>
+                                <p>Einfach ausgedrückt erfasst dieser Schlüssel Dateien, die über ein Windows-Shell-Dialogfeld geöffnet oder gespeichert wurden. Dies kann eine große Datenmenge umfassen; viele Anwendungen nutzen das Standarddialogfeld, da es den Benutzern vertraut ist.</p>
                             </div>
                             <div class="artefakte-sub-location">
                                 <h3>Fundort</h3>
-                                <strong>NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\FeatureUsage</strong>
+                                <strong>NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\OpenSavePIDlMRU</strong>
                             </div>
                             <div class="artefakte-sub-interpretation">
                                 <h3>Interpretation</h3>
 
                                 <ul>
-                                    <li>Erfasst ausschließlich GUI-Anwendungen</li>
-                                    <li>Enthält keine Zeitstempel</li>
-                                    <li><strong>AppLaunch</strong> erfasst Daten ausschließlich für angeheftete Anwendungen und zeigt so, inwieweit der Nutzer mit der Anwendung vertraut ist.<br> - Die Daten bleiben auch nach dem Entfernen der App aus der Leiste erhalten</li>
-                                    <li><strong>AppSwitched</strong> erfasst, wie oft der Fokus auf eine Anwendung liegt<br> - Nicht an angeheftete Anwendungen gebunden</li>
+                                    <li><strong>Der „*“ Schlüssel</strong> – Zeigt die letzten 20 Dateien beliebiger Dateiendung an (auch ohne Dateiendung), die in einem Öffnen-/Speichern-Dialogfeld eingegeben wurden</li>
+                                    <li><strong>.??? (Dreistellige Dateiendung)</strong> – Verfolgt bis zu den letzten 20 Dateien mit dieser bestimmten Dateiendung, die in einem Öffnen-/Speichern-Dialogfeld eingegeben wurden</li>
                                 </ul>
+                            </div>
+                            <div class="artefakte-sub-autopsy">
+                                <h3>anwendung in Autopsy</h3>
+                                <p>erklärung folgt</p>
                             </div>
                             <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
                         </div>
                         <div class="artefakte-sub artefact-hidden">
-                            <h2>Jump Lists</h2>
+                            <h2>Zuletzt verwendete Dateien</h2>
                             <div class="artefakte-sub-description">
                                 <h3>Beschreibung</h3>
-                                <p>Mit Windows Jump Lists können Benutzer über die Taskleiste auf häufig oder kürzlich verwendete Elemente der jeweiligen Anwendung zugreifen. Sie zeigen nicht nur kürzlich aufgerufene Dateien an, sondern erkennen auch, welche Anwendungen gerade ausgeführt werden und auf welche Elemente über diese Anwendungen zugegriffen wurde.</p>
+                                <p>Registrierungsschlüssel, der die Dateien und Ordner erfasst, die von diesem Benutzerkonto zuletzt erstellt oder aufgerufen wurden. Wird verwendet, um Daten beispielsweise in den „Zuletzt verwendet“-Menüs einzublenden, die in einigen Startmenüs vorhanden sind.</p>
                             </div>
                             <div class="artefakte-sub-location">
                                 <h3>Fundort</h3>
-                                <strong>%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Recent\AutomaticDestinations</strong>
+                                <strong>NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs</strong>
                             </div>
                             <div class="artefakte-sub-interpretation">
                                 <h3>Interpretation</h3>
 
                                 <ul>
-                                    <li>Jede Jump-List-Datei wird nach einer Anwendungs-ID (AppID) benannt. Liste von Jump List IDs -> https://dfir.to/EZJumpList</li>
-                                    <li>Automatic Jump List Creation Time = Zeitpunkt, zu dem ein Objekt zum ersten Mal von der Anwendung geöffnet wurde.</li>
-                                    <li>Automatic Jump List Modification Time = das letzte Mal dass die Anwendung ein Objekt geöffnet.</li>
+                                    <li>„MRUListEx“ erfasst die zeitliche Reihenfolge, in der die einzelnen Dateien bzw. Ordner geöffnet wurden.</li>
+                                    <li>Der zuletzt verwendete Eintrag (MRU) unter jedem Schlüssel ist mit dem Zeitpunkt des letzten Schreibvorgangs für diesen Schlüssel verknüpft. Dadurch steht für jeden Dateityp ein Zeitstempel für den zuletzt aufgerufenen Eintrag zur Verfügung.</li>
+                                    <li><strong>RecentDocs</strong> – Rollup-Schlüssel, der die Gesamtreihenfolge der letzten bis zu 150 Dateien/Ordner erfasst, die vom Benutzerkonto erstellt oder aufgerufen wurden.</li>
+                                    <li><strong>.???</strong> – In diesen Unterschlüsseln werden jeweils die letzten 20 Dateien gespeichert, die vom Benutzerkonto für den jeweiligen Dateityp erstellt oder aufgerufen wurden.</li>
+                                    <li><strong>Ordner</strong> – In diesem Unterschlüssel werden bis zu den letzten 30 Ordnern oder Dateien ohne Dateiendung gespeichert, die vom Benutzerkonto erstellt oder aufgerufen wurden.</li>
                                 </ul>
+                            </div>
+                            <div class="artefakte-sub-autopsy">
+                                <h3>anwendung in Autopsy</h3>
+                                <p>erklärung folgt</p>
                             </div>
                             <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
                         </div>
                         <div class="artefakte-sub artefact-hidden">
-                            <h2>Last Visited MRU</h2>
+                            <h2>Zuletzt besuchte MRU</h2>
                             <div class="artefakte-sub-description">
                                 <h3>Beschreibung</h3>
-                                <p>Erfasst die vom Benutzer verwendeten Anwendungen sowie den Speicherort der zuletzt von der Anwendung aufgerufenen Datei.</p>
+                                <p>Erfasst die vom Benutzer verwendeten Anwendungen sowie den Ordner, aus dem die letzte Datei von der Anwendung geöffnet oder in dem sie gespeichert wurde.</p>
                             </div>
                             <div class="artefakte-sub-location">
                                 <h3>Fundort</h3>
@@ -338,177 +346,432 @@
                             </div>
                             <div class="artefakte-sub-interpretation">
                                 <h3>Interpretation</h3>
-                                <p>Aus diesem Schlüssel entnehmen wir zwei wichtige Informationen:<br>vom Benutzer ausgeführte Anwendungen und der letzte Ort im Dateisystem, mit dem diese Anwendungen interagiert haben. Interessante und versteckte Verzeichnisse werden oft über diesen Registrierungsschlüssel identifiziert.</p>
+
+                                <ul>
+                                    <li>Speichert die ausgeführten Anwendungen in MRU-Reihenfolge zusammen mit dem zuletzt für diese Anwendung verwendeten Ordnerpfad.</li>
+                                    <li>Verwende diesen Schlüssel, um den Nachweis für die Ausführung der Anwendung sowie für versteckte, gelöschte oder interessante Ordner zu erhalten.</li>
+                                    <li>Die Daten werden in diesen Schlüsseln als Shell-Elemente gespeichert</li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-autopsy">
+                                <h3>anwendung in Autopsy</h3>
+                                <p>erklärung folgt</p>
                             </div>
                             <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
                         </div>
                         <div class="artefakte-sub artefact-hidden">
-                            <h2>BAM/DAM</h2>
+                            <h2>Verknüpfungsdateien (LNK)</h2>
                             <div class="artefakte-sub-description">
                                 <h3>Beschreibung</h3>
-                                <p>Der Windows-Hintergrund-/Desktop-Aktivitätsmoderator (BAM/DAM) wird vom Windows-Energieverwaltungssubsystem verwaltet. Diese Dienste erfassen anhand von SIDs die zuletzt ausgeführten Anwendungen für jeden einzelnen Benutzer.</p>
+                                <p>Windows erstellt automatisch Verknüpfungsdateien, die die von einem Benutzer geöffneten Dateien und Ordner protokollieren.</p>
                             </div>
                             <div class="artefakte-sub-location">
                                 <h3>Fundort</h3>
-                                <strong>SYSTEM\CurrentControlSet\Services\bam\State\UserSettings\{SID}\State</strong>
+                                <ul>
+                                    <li><strong>%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Recent\</strong></li>
+                                    <li><strong>%USERPROFILE%\AppData\Roaming\Microsoft\Office\Recent\</strong></li>
+                                </ul>
+                                <p>Beachte, dass dies die Hauptspeicherorte für LNK-Dateien sind. Sie können jedoch auch an anderen Orten zu finden sein.</p>
                             </div>
                             <div class="artefakte-sub-interpretation">
                                 <h3>Interpretation</h3>
 
                                 <ul>
-                                    <li>Zeigt den vollständigen Pfad der ausgeführten Datei sowie Datum und Uhrzeit der letzten Ausführung an</li>
-                                    <li>In der Regel stehen Daten für bis zu einer Woche zur Verfügung</li>
-                                    <li>Möglicherweise werden nicht alle ausführbaren Dateien erfasst, die in diesem Zeitraum ausgeführt wurden.</li>
+                                    <li>Datum und Uhrzeit, zu denen die Datei mit diesem Namen erstmals erstellt oder geöffnet wurde <br> - Erstellungsdatum der Verknüpfungsdatei (LNK)</li>
+                                    <li>Datum und Uhrzeit, zu denen die Datei mit diesem Namen zuletzt geöffnet wurde <br> - Letztes Änderungsdatum der Verknüpfungsdatei (LNK)</li>
+                                    <li>Daten der LNK-Zieldatei (interne LNK-Dateiinformationen): <br> - Änderungs-, Zugriffs- und Erstellungszeitpunkte der Zieldatei <br> - Informationen zum Datenträger (Name, Typ, Seriennummer) <br> - Informationen zur Netzwerkfreigabe <br> - Ursprünglicher Speicherort <br> - Name des Systems</li>
+                                    <li>Im Ordner „Zuletzt verwendet“ sind für den Benutzer bis zu 149 LNK-Dateien sichtbar. Es können weitere vorhanden sein, die über die Befehlszeile oder mithilfe forensischer Tools sichtbar gemacht werden können. <br> - Bis zu 20 pro Dateiendung <br> - Bis zu 30 für Ordner oder Dateien ohne Dateiendung</li>
+                                    <li>Beim Erstellen oder Aufrufen einer Datei werden zwei LNK-Dateien angelegt: eine für die Datei selbst und eine für den übergeordneten Ordner.</li>
+                                    <li>Beim Erstellen eines Ordners oder beim Zugriff darauf werden drei LNK-Dateien erstellt: eine für die Datei selbst, eine für den übergeordneten Ordner und eine für den darüber liegenden Ordner.</li>
                                 </ul>
+                            </div>
+                            <div class="artefakte-sub-autopsy">
+                                <h3>anwendung in Autopsy</h3>
+                                <p>erklärung folgt</p>
                             </div>
                             <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
                         </div>
                         <div class="artefakte-sub artefact-hidden">
-                            <h2>CapabilityAccessManager</h2>
+                            <h2>Shell-Bags</h2>
                             <div class="artefakte-sub-description">
                                 <h3>Beschreibung</h3>
-                                <p>Zeichnet die Nutzung des Mikrofons, der Kamera, der Standortdaten und anderer anwendungsspezifischer Einstellungen durch die App auf.</p>
+                                <p>Shell Bags ermittelt für jeden Benutzer, auf welche Ordner auf dem lokalen Rechner, über das Netzwerk und auf Wechseldatenträgern zugegriffen wurde. Außerdem zeigt es Hinweise darauf, dass zuvor vorhandene Ordner auch nach dem Löschen oder Überschreiben noch vorhanden sind.</p>
                             </div>
                             <div class="artefakte-sub-location">
                                 <h3>Fundort</h3>
+                                <p>Primärdaten:</p>
                                 <ul>
-                                    <li><strong>SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore</strong></li>
-                                    <li><strong>NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore</strong></li>
+                                    <li><strong>USRCLASS.DAT\Local Settings\Software\Microsoft\Windows\Shell\Bags</strong></li>
+                                    <li><strong>USRCLASS.DAT\Local Settings\Software\Microsoft\Windows\Shell\BagMRU</strong></li>
                                 </ul>
-                            </div>
-                            <div class="artefakte-sub-interpretation">
-                                <h3>Interpretation</h3>
+                                <p>Verbleibende Desktop-Elemente und Netzwerkfreigaben:</p>
                                 <ul>
-                                    <li><strong>LastUsedTimeStart</strong> und <strong>LastUsedTimeStop</strong> erfassen die Zeiten der letzten Sitzung</li>
-                                    <li>Der Schlüssel „NonPackaged“ erfasst Anwendungen, die nicht von Microsoft stammen</li>
-                                </ul>
-                            </div>
-                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
-                        </div>
-                        <div class="artefakte-sub artefact-hidden">
-                            <h2>Über das Dialogfeld „Ausführen“ ausgeführte Befehle</h2>
-                            <div class="artefakte-sub-description">
-                                <h3>Beschreibung</h3>
-                                <p>Für jeden Benutzer wird ein Verlauf der erfolgreich ausgeführten Befehle gespeichert, die in das Dialogfeld „Ausführen“ eingegeben wurden. Dieses Dialogfeld lässt sich über die Tastenkombination Windows+R aufrufen.</p>
-                            </div>
-                            <div class="artefakte-sub-location">
-                                <h3>Fundort</h3>
-                                <strong>NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU</strong>
-                            </div>
-                            <div class="artefakte-sub-interpretation">
-                                <h3>Interpretation</h3>
-                                <ul>
-                                    <li>Da es sich um einen MRU-Schlüssel handelt, wird die zeitliche Reihenfolge über den Wert „MRUListEx“ festgelegt.</li>
-                                    <li>Elemente, die über die Taskleisten-Suche ausgeführt werden, werden in diesem Artefakt nicht aufgeführt</li>
-                                </ul>
-                            </div>
-                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
-                        </div>
-                        <div class="artefakte-sub artefact-hidden">
-                            <h2>System Resource Usage Monitor (SRUM)</h2>
-                            <div class="artefakte-sub-description">
-                                <h3>Beschreibung</h3>
-                                <p>SRUM protokolliert die Systemleistung der letzten bis zu ca. 60 Tage, einschließlich der ausgeführten Anwendungen, der verantwortlichen Benutzerkonten, der Netzwerkverbindungen sowie der pro Anwendung gesendeten und empfangenen Bytes.</p>
-                            </div>
-                            <div class="artefakte-sub-location">
-                                <h3>Fundort</h3>
-                                <ul>
-                                    <li><strong>C:\Windows\System32\SRU\SRUDB.dat</strong></li>
-                                    <li><strong>SOFTWARE\Microsoft\Windows NT\CurrentVersion\SRUM\Extensions</strong> <br> - Extensions subkeys can be used to identify the SRUM database table names</li>
+                                    <li><strong>NTUSER.DAT\Software\Microsoft\Windows\Shell\BagMRU</strong></li>
+                                    <li><strong>NTUSER.DAT\Software\Microsoft\Windows\Shell\Bags</strong></li>
                                 </ul>
                             </div>
                             <div class="artefakte-sub-interpretation">
                                 <h3>Interpretation</h3>
 
                                 <ul>
-                                    <li>SRUDB.dat ist eine Datenbank der „Extensible Storage Engine“</li>
-                                    <li>Drei Tabellen in der Datei „SRUDB.dat“ sind besonders wichtig:<br>
-                                        - {973F5D5C-1D90-4944-BE8E-24B94231A174} = Network Data Usage <br>
-                                        - {d10ca2fe-6fcf-4f6d-848e-b2e99266fa89} = Application Resource Usage <br>
-                                        - {DD6636C4-8929-4683-974E-22C046A43763} = Network Connectivity Usage </li>
-                                    <li>Die Daten werden in regelmäßigen Abständen blockweise in die Datei „SRUDB.dat“ geschrieben. Der gespeicherte Zeitstempel gibt den Zeitpunkt an, zu dem der Eintrag in der Datenbank erfasst wurde, nicht den Zeitpunkt, zu dem die Aktivität stattfand.</li>
+                                    <li>Protokolliert Ordner, die von einem Benutzer geöffnet, geschlossen, erstellt, gelöscht, umbenannt oder kopiert wurden</li>
+                                    <li>Zusätzlich zu den Zeitpunkten der ersten und letzten Interaktion werden auch die Zeitstempel des Ordner-Dateisystems archiviert</li>
+                                    <li>Als „exotische“ Elemente wurden beispielsweise Informationen zu Mobilgeräten, der Zugriff auf das Bedienfeld und der Zugriff auf ZIP-Archive erfasst, sofern diese mit dem Explorer geöffnet wurden</li>
+                                    <li>Interaktionen mit Ordnern werden auf dem lokalen System, in der Cloud, im Netzwerk und auf Wechseldatenträgern erfasst.</li>
+                                    <li>Die Daten bleiben auch nach dem Löschen des Ordners erhalten</li>
                                 </ul>
+                            </div>
+                            <div class="artefakte-sub-autopsy">
+                                <h3>anwendung in Autopsy</h3>
+                                <p>erklärung folgt</p>
                             </div>
                             <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
                         </div>
                         <div class="artefakte-sub artefact-hidden">
-                            <h2>Prefetch</h2>
+                            <h2>Jump-Listen</h2>
                             <div class="artefakte-sub-description">
                                 <h3>Beschreibung</h3>
-                                <p>Windows Prefetch lädt wichtige Daten für Anwendungen vorab, noch bevor sie benötigt werden. Es überwacht Dateien und Ordner, auf die beim Ausführen einer Anwendung zugegriffen wird, und ordnet sie einer .pf-Datei zu. Eine .pf-Datei wird beim ersten Ausführen einer Anwendung erstellt, sodass bereits ihre bloße Existenz ein Hinweis darauf ist, dass die Anwendung ausgeführt wurde.</p>
+                                <p>Mit Windows-Jump-Listen können Benutzer über die Taskleiste schnell auf häufig oder kürzlich verwendete Elemente zugreifen. Sie können derzeit geöffnete Anwendungen sowie Metadaten zu den Elementen identifizieren, auf die über diese Anwendungen zugegriffen wurde.</p>
                             </div>
                             <div class="artefakte-sub-location">
                                 <h3>Fundort</h3>
                                 <ul>
-                                    <li><strong>C:\Windows\Prefetch</strong><br> - Naming format: (exename)-(hash).pf</li>
-                                    <li><strong>SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters</strong><br> - EnablePrefetcher value <br>(0 = disabled; 3 = application launch and boot enabled)</li>
+                                    <li><strong>%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Recent\AutomaticDestinations</strong></li>
+                                    <li><strong>%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Recent\CustomDestinations</strong></li>
                                 </ul>
                             </div>
                             <div class="artefakte-sub-interpretation">
                                 <h3>Interpretation</h3>
 
                                 <ul>
-                                <li>Der Prefetch-Ordner speichert bis zu 1024 .pf-Dateien</li>
-                                    <li>Jede .pf-Datei enthält eingebettete Daten, darunter:<br>
-                                        - Die letzten acht Ausführungszeiten<br>
-                                        - Gesamtanzahl der Ausführungen<br>
-                                        - Dateien und Ordner, auf die das Programm bei seinem letzten Start innerhalb der ersten Sekunden zugegriffen hat</li>
-                                    <li>Erstellungsdatum der .pf-Datei (minus ca. 10 Sekunden) -> Datum/Uhrzeit, zu der die Datei mit diesem Namen und Pfad erstmals ausgeführt wurde</li>
-                                    <li>Datum der letzten Änderung der .pf-Datei (minus ca. 10 Sekunden) -> Datum/Uhrzeit, zu der die Datei mit diesem Namen und Pfad zuletzt ausgeführt wurde</li>
+                                    <li>Jede Jump-List-Datei wird nach einer Anwendungs-ID (AppID) benannt. Liste der Jump-List-IDs -> https://dfir.to/EZJumpList</li>
+                                    <li>Jede Sprungliste enthält eine Sammlung von Elementen, mit denen interagiert wurde (bis zu ca. 2000 Elemente pro Anwendung)</li>
+                                    <li>Jeder Eintrag wird als LNK-Shell-Element dargestellt, das zusätzliche Daten enthält <br> - Zeitstempel des Ziels <br> - Dateigröße <br> - Informationen zu lokalen Laufwerken, Wechseldatenträgern und Netzwerkfreigaben <br> - Einträge werden in MRU-Reihenfolge sortiert, einschließlich eines Zeitstempels für jeden Eintrag</li>
                                 </ul>
                             </div>
-                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
-                        </div>
-                        <div class="artefakte-sub artefact-hidden">
-                            <h2>UserAssist</h2>
-                            <div class="artefakte-sub-description">
-                                <h3>Beschreibung</h3>
-                                <p>UserAssist zeichnet Metadaten zu den Ausführungen von GUI-basierten Programmen auf.</p>
-                            </div>
-                            <div class="artefakte-sub-location">
-                                <h3>Fundort</h3>
-                                <strong>NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{GUID}\Count</strong>
-                            </div>
-                            <div class="artefakte-sub-interpretation">
-                                <h3>Interpretation</h3>
-                                <ul>
-                                    <li>GUIDs geben die Art der Ausführung an:<br>
-                                        - CEBFF5CD-ACE2-4F4F-9178-9926F41749EA -> Executable File Execution <br>
-                                        - F4E57C4B-2036-45F0-A9AB-443BCFE33D9F -> Shortcut File Execution</li>
-                                    <li>Die Werte sind mit ROT-13 verschlüsselt</li>
-                                    <li>Anwendungspfad, Zeitpunkt der letzten Ausführung, Anzahl der Ausführungen, Fokuszeit und Anzahl der Fokusereignisse</li>
-                                    <li>Nutze die Fokusinformationen, um Trends zu erkennen, nicht um absolute Werte zu ermitteln</li>
-                                </ul>
+                            <div class="artefakte-sub-autopsy">
+                                <h3>anwendung in Autopsy</h3>
+                                <p>erklärung folgt</p>
                             </div>
                             <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
                         </div>
                     </div>
                 </div>
-                <div class="artefakte-cat artefakte-cat-file-and-folder-opening">
-                    <h1>Öffnen von Dateien und Ordnern</h1>
-                    <div class="artefakte-sub artefact-used artefact-hidden">
-                        <h2>Open/Save MRU</h2>
-                        <div class="artefakte-sub-description">
-                            <h3>Beschreibung</h3>
-                            <p>Einfach ausgedrückt erfasst dieser Schlüssel Dateien, die über ein Windows-Shell-Dialogfeld geöffnet oder gespeichert wurden. Dies kann eine große Datenmenge umfassen; viele Anwendungen nutzen das Standarddialogfeld, da es den Benutzern vertraut ist.</p>
+                <div class="artefakte-cat artefakte-cat-system-information">
+                    <h1>Systeminformationen</h1>
+                    <div class="artefakte-sub-container">
+                        <div class="artefakte-sub artefact-hidden">
+                            <h2>Betriebssystemversion</h2>
+                            <div class="artefakte-sub-description">
+                                <h3>Beschreibung</h3>
+                                <p>Hier werden der Betriebssystemtyp, die Version, die Build-Nummer sowie die Installationsdaten der aktuellen Installation und früherer Updates angezeigt.</p>
+                            </div>
+                            <div class="artefakte-sub-location">
+                                <h3>Fundort</h3>
+                                <ul>
+                                    <li><strong>SOFTWARE\Microsoft\Windows NT\CurrentVersion</strong></li>
+                                    <li><strong>SYSTEM\Setup\Source OS</strong></li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-interpretation">
+                                <h3>Interpretation</h3>
+                                <p>Der Schlüssel „CurrentVersion“ enthält:</p>
+                                <ul>
+                                    <li><strong>Produktname, Edition-ID</strong> – Betriebssystemtyp</li>
+                                    <li><strong>DisplayVersion, ReleaseId, CurrentBuildNumber</strong> – Versionsinformationen</li>
+                                    <li><strong>InstallTime, InstallDate</strong> – Installationszeitpunkt der aktuellen Version in UTC (nicht unbedingt die ursprüngliche Installation) <br> - InstallTime = 64-Bit-FILETIME-Format (Win10+) <br> - InstallDate = Unix-32-Bit-Epochenformat (beide Zeitangaben sollten übereinstimmen)</li>
+                                    <li>Bei einem größeren Betriebssystem-Update können möglicherweise Betriebssystemschlüssel erstellt werden, um Details der vorherigen Version zu speichern.</li>
+                                    <li>Die in den Namen der Schlüssel des Quell-Betriebssystems enthaltenen Zeitangaben sind überflüssig</li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-autopsy">
+                                <h3>anwendung in Autopsy</h3>
+                                <p>erklärung folgt</p>
+                            </div>
+                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
                         </div>
-                        <div class="artefakte-sub-location">
-                            <h3>Fundort</h3>
-                            <strong>NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\OpenSavePIDlMRU</strong>
-                        </div>
-                        <div class="artefakte-sub-interpretation">
-                            <h3>Interpretation</h3>
+                    </div>
+                </div>
+                <div class="artefakte-cat artefakte-cat-deleted-items-file-existence">
+                    <h1>Gelöschte Elemente und Dateiexistenz</h1>
+                    <div class="artefakte-sub-container">
+                        <div class="artefakte-sub artefact-hidden">
+                            <h2>Update Sequence Number Journal (USNJ)</h2>
+                            <div class="artefakte-sub-description">
+                                <h3>Beschreibung</h3>
+                                <p>Das USN-Journal, oft auch als „Change Journal“ bezeichnet, protokolliert Metadaten zu Ereignissen wie der Erstellung, Änderung und Löschung von Dateien.</p>
+                            </div>
+                            <div class="artefakte-sub-location">
+                                <h3>Fundort</h3>
+                                <ul>
+                                    <li><strong>C:\$Extend\$UsnJrnl</strong></li>
+                                    <li><strong>$Max</strong> – Konfigurationsdaten</li>
+                                    <li><strong>$J</strong> – journal entries</li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-interpretation">
+                                <h3>Interpretation</h3>
 
-                            <ul>
-                                <li><strong>Der „*“ Schlüssel</strong> – Zeigt die letzten 20 Dateien beliebiger Dateiendung an (auch ohne Dateiendung), die in einem Öffnen-/Speichern-Dialogfeld eingegeben wurden</li>
-                                <li><strong>.??? (Dreistellige Dateiendung)</strong> – Verfolgt bis zu den letzten 20 Dateien mit dieser bestimmten Dateiendung, die in einem Öffnen-/Speichern-Dialogfeld eingegeben wurden</li>
-                            </ul>
+                                <ul>
+                                    <li>Jeder Journal-Eintrag enthält: <br> - Zeitpunkt der Änderung <br> - einen Grundcode, der angibt, was geschehen ist <br> - den Namen und die Attribute der Datei oder des Ordners, einschließlich der MFT-Datensatznummer und der Sequenznummer <br> - die MFT-Datensatznummer und die Sequenznummer des übergeordneten Verzeichnisses</li>
+                                    <li>Fehlercodes:
+                                        <br> - BASIC_INFO_CHANGE: Ein oder mehrere grundlegende Datei-/Ordnerattribute wurden geändert, z. B. die Attribute „schreibgeschützt“, „versteckt“, „System“, „Archiv“ oder „sparse“, oder ein oder mehrere Zeitstempel
+                                        <br> - CLOSE: Eine Datei/ein Ordner wurde geschlossen
+                                        <br> - COMPRESSION_CHANGE: Der Komprimierungsstatus einer Datei/eines Ordners hat sich geändert.
+                                        <br> - DATA_EXTEND: Zu einer Datei/einem Ordner wurden Daten hinzugefügt – tritt bei Dateiänderungen auf.
+                                        <br> - DATA_TRUNCATION: Eine Datei/ein Ordner wurde gekürzt, d. h., ihre/seine Größe wurde verringert.
+                                        <br> - DATA_OVERWRITE: Daten in einer Datei oder einem Ordner wurden überschrieben – tritt häufig bei Dateiänderungen auf.
+                                        <br> - EA_CHANGE: An den erweiterten Attributen einer Datei oder eines Ordners wurde eine Änderung vorgenommen.
+                                        <br> - ENCRYPTION_CHANGE: Datei/Ordner wurde verschlüsselt oder entschlüsselt
+                                        <br> - FILE_CREATE: Eine neue Datei/ein neuer Ordner wurde zum ersten Mal erstellt
+                                        <br> - FILE_DELETE: Eine Datei/ein Ordner wurde gelöscht
+                                        <br> - HARD_LINK_CHANGE: Ein NTFS-Hardlink wurde zu einer Datei/einem Ordner hinzugefügt oder daraus entfernt
+                                        <br> - INDEXABLE_CHANGE: Das Attribut „FILE_ATTRIBUTE_NOT_CONTENT_INDEXED“ hat sich geändert, was Auswirkungen darauf hat, ob der Inhalt der Datei/des Ordners für die Suche indiziert werden kann
+                                        <br> - INTEGRITY_CHANGE: Der Status des Attributs „FILE_ATTRIBUTE_INTEGRITY_STREAM“ wurde geändert; dies ist für das ReFS-Dateisystem im Hinblick auf die Überprüfung der Datenintegrität relevant
+                                        <br> - NAMED_DATA_EXTEND: Ein oder mehrere benannte Datenströme einer Datei wurden erweitert.
+                                        <br> - NAMED_DATA_OVERWRITE: Die Daten in einem oder mehreren benannten Datenströmen einer Datei wurden überschrieben.
+                                        <br> - NAMED_DATA_TRUNCATION: Ein oder mehrere benannte Datenströme einer Datei wurden gekürzt
+                                        <br> - OBJECT_ID_CHANGE: Die Objekt-ID einer Datei/eines Ordners wurde geändert
+                                        <br> - RENAME_NEW_NAME: Eine Datei/ein Ordner wurde umbenannt, und der Dateiname im Datensatz ist der neue Name
+                                        <br> - RENAME_OLD_NAME: Eine Datei/ein Ordner wurde umbenannt, und der Dateiname im Datensatz ist der vorherige Name
+                                        <br> - REPARSE_POINT_CHANGE: Ein mit einer Datei/einem Ordner verknüpfter Reparse-Punkt wurde geändert, hinzugefügt oder gelöscht. Symbolische Verknüpfungen nutzen Reparse-Punkte
+                                        <br> - SECURITY_CHANGE: Eine Änderung der Zugriffsrechte (Berechtigungen) für eine Datei/einen Ordner
+                                        <br> - STREAM_CHANGE: Ein benannter Datenstrom wurde zu einer Datei hinzugefügt, aus dieser entfernt oder umbenannt
+                                        <br> - TRANSACTED_CHANGE: Der Datenstrom wurde durch eine festgeschriebene Transactional NTFS (TxF)-Transaktion geändert
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-autopsy">
+                                <h3>anwendung in Autopsy</h3>
+                                <p>erklärung folgt</p>
+                            </div>
+                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
                         </div>
-                        <div class="artefakte-sub-autopsy">
-                            <h3>anwendung in Autopsy</h3>
-                            <p>erklärung folgt</p>
+                        <div class="artefakte-sub artefact-hidden">
+                            <h2>Papierkorb</h2>
+                            <div class="artefakte-sub-description">
+                                <h3>Beschreibung</h3>
+                                <p>Der Papierkorb sammelt die von den einzelnen Benutzern vorläufig gelöschten Elemente sowie die zugehörigen Metadaten.</p>
+                            </div>
+                            <div class="artefakte-sub-location">
+                                <h3>Fundort</h3>
+                                <p>Hidden System Folder</p>
+                                <strong>C:\$RECYCLE.BIN</strong>
+                                <ul>
+                                    <li>C:\$RECYCLE.BIN</li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-interpretation">
+                                <h3>Interpretation</h3>
+
+                                <ul>
+                                    <li>Jedem Benutzer wird ein SID-Unterordner zugewiesen, der über die Registrierung einem Benutzer zugeordnet werden kann.</li>
+                                    <li>Dateien mit dem Namen <strong>$I######</strong> enthalten den ursprünglichen Dateinamen sowie Datum und Uhrzeit der Wiederverwendung</li>
+                                    <li>Dateien mit dem Namen <strong>$R######</strong> enthalten den ursprünglichen Inhalt der gelöschten Dateien</li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-autopsy">
+                                <h3>anwendung in Autopsy</h3>
+                                <p>erklärung folgt</p>
+                            </div>
+                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
                         </div>
-                        <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
+                    </div>
+                </div>
+                <div class="artefakte-cat artefakte-cat-external-device-usb-usage">
+                    <h1>Verwendung externer Geräte/USB</h1>
+                    <div class="artefakte-sub-container">
+                        <div class="artefakte-sub artefact-hidden">
+                            <h2>Identifizierung von USB-Geräten</h2>
+                            <div class="artefakte-sub-description">
+                                <h3>Beschreibung</h3>
+                                <p>USB-Geräte erfassen, die an einen Computer angeschlossen sind.</p>
+                            </div>
+                            <div class="artefakte-sub-location">
+                                <h3>Fundort</h3>
+                                <ul>
+                                    <li><strong>SYSTEM\CurrentControlSet\Enum\USBSTOR</strong></li>
+                                    <li><strong>SYSTEM\CurrentControlSet\Enum\USB</strong></li>
+                                    <li><strong>SYSTEM\CurrentControlSet\Enum\SCSI</strong></li>
+                                    <li><strong>SYSTEM\CurrentControlSet\Enum\HID</strong></li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-interpretation">
+                                <h3>Interpretation</h3>
+
+                                <ul>
+                                    <li>Hersteller, Produkt und Version eines an einen Rechner angeschlossenen USB-Geräts ermitteln</li>
+                                    <li>Ermitteln Sie den Zeitpunkt, zu dem ein Gerät zum ersten Mal an das Gerät angeschlossen wurde, sowie den Zeitpunkt, zu dem es zum letzten Mal angeschlossen wurde.</li>
+                                    <li>Geräte, die keine eindeutige interne Seriennummer haben, weisen als zweites Zeichen der Seriennummer ein „&“ auf.</li>
+                                    <li>Die in diesen Schlüsseln angegebene interne Seriennummer stimmt möglicherweise nicht mit der auf dem Gerät aufgedruckten Seriennummer überein.</li>
+                                    <li>„ParentIdPrefix“ verknüpft den USB-Schlüssel mit dem SCSI-Schlüssel</li>
+                                    <li><strong>SCSI\&lt;ParentIdPrefix&gt;\Device Parameters\Partmgr\DiskId</strong> stimmt mit dem Partitions-/Diagnoseprotokoll und dem Windows-Schlüssel „Portable Devices“ überein</li>
+                                    <li>Verschiedene Windows-Versionen speichern diese Daten für unterschiedliche Zeiträume. Windows 10/11 kann Daten für bis zu einem Jahr speichern.
+                                        <br> – Einige ältere Daten befinden sich möglicherweise unter
+                                        <br><strong>   SYSTEM\Setup\Upgrade\PnP\CurrentControlSet\Control\DeviceMigration</strong></li>
+                                    <li>HID-Key erfasst die an das System angeschlossenen Peripheriegeräte</li>
+                                    <li>Data may be cleared during major OS updates</li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-autopsy">
+                                <h3>anwendung in Autopsy</h3>
+                                <p>erklärung folgt</p>
+                            </div>
+                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
+                        </div>
+                        <div class="artefakte-sub artefact-hidden">
+                            <h2>Laufwerksbuchstabe und Datenträgername</h2>
+                            <div class="artefakte-sub-description">
+                                <h3>Beschreibung</h3>
+                                <p>Ermitteln Sie den letzten Laufwerksbuchstaben und den letzten Datenträgernamen eines Geräts, als es an das System angeschlossen war.</p>
+                            </div>
+                            <div class="artefakte-sub-location">
+                                <h3>Fundort</h3>
+                                <ul>
+                                    <li><strong>SOFTWARE\Microsoft\Windows Portable Devices\Devices</strong></li>
+                                    <li><strong>SYSTEM\MountedDevices</strong> Die verfügbaren Laufwerksbuchstaben auf eine Übereinstimmung der Seriennummer in den Wertdaten überprüfen</li>
+                                    <li><strong>SOFTWARE\Microsoft\Windows Search\VolumeInfoCache</strong></li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-interpretation">
+                                <h3>Interpretation</h3>
+
+                                <ul>
+                                    <li>Es kann nur das letzte USB-Gerät identifiziert werden, das einem bestimmten Laufwerksbuchstaben zugeordnet ist <br> — historische Daten sind nicht verfügbar</li>
+                                    <li>Der Schlüssel „VolumeInfoCache“ speichert die iSerialNumber des Geräts nicht, daher kann nur eine Zuordnung vorgenommen werden</li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-autopsy">
+                                <h3>anwendung in Autopsy</h3>
+                                <p>erklärung folgt</p>
+                            </div>
+                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
+                        </div>
+                        <div class="artefakte-sub artefact-hidden">
+                            <h2>Benutzerinformationen</h2>
+                            <div class="artefakte-sub-description">
+                                <h3>Beschreibung</h3>
+                                <p>Stellen Sie fest, ob ein USB-Gerät angeschlossen war, als ein bestimmtes Benutzerkonto angemeldet war.</p>
+                            </div>
+                            <div class="artefakte-sub-location">
+                                <h3>Fundort</h3>
+                                <ul>
+                                    <li>Dokumentiere die Volume-GUID des Geräts aus <strong>SYSTEM\MountedDevices</strong></li>
+                                    <li><strong>NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2</strong></li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-interpretation">
+                                <h3>Interpretation</h3>
+                                <p>Wird in „MountPoints2“ eine Übereinstimmung der Volume-GUID festgestellt, können wir daraus schließen, dass das zugehörige Benutzerprofil angemeldet war, während das Gerät vorhanden war.
+                                    <br> - Beachten Sie, dass dies nicht bedeutet, dass der Benutzer das Gerät angeschlossen oder mit ihm interagiert hat. Verwenden Sie Shell-Elemente, um Interaktionen anzuzeigen.
+                                </p>
+                            </div>
+                            <div class="artefakte-sub-autopsy">
+                                <h3>anwendung in Autopsy</h3>
+                                <p>erklärung folgt</p>
+                            </div>
+                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
+                        </div>
+                        <div class="artefakte-sub artefact-hidden">
+                            <h2>Volumen-Seriennummer (VSN)</h2>
+                            <div class="artefakte-sub-description">
+                                <h3>Beschreibung</h3>
+                                <p>Ermitteln Sie die dem USB-Laufwerk zugewiesene VSN. (HINWEIS: Dabei handelt es sich weder um die eindeutige Seriennummer des USB-Geräts, die fest in der Firmware des Geräts hinterlegt ist, noch um die Seriennummer auf den am Gerät angebrachten Etiketten.)</p>
+                            </div>
+                            <div class="artefakte-sub-location">
+                                <h3>Fundort</h3>
+                                <ul>
+                                    <li>
+                                        <strong>C:\Windows\System32\winevt\logs\Microsoft-Windows-Partition%4Diagnostic.evtx</strong>
+                                        <br> - Die Ereignis-ID 1006 enthält nur VBR-Daten zum Anschließen, nicht zum Trennen eines Geräts. Diese enthalten die VSN.
+                                        <br> - Die VSN ist 4 Byte groß und befindet sich an den Offsets 0x43 (FAT) bzw. 0x64 (exFAT) oder ist 8 Byte groß und befindet sich am Offset 0x48 (NTFS) innerhalb jedes VBR
+                                        <br> - Das Protokoll wird bei größeren Betriebssystem-Updates gelöscht
+                                    </li>
+                                    <li>
+                                        <strong>%USERPROFILE%\AppData\Roaming\Microsoft\&lt;Windows | Office&gt;\Recent\</strong>
+                                        <br> – Shell-Elemente enthalten die ersten 4 Bytes der VSN
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-interpretation">
+                                <h3>Interpretation</h3>
+
+                                <p>Der VSN und der Datenträgername eines Geräts können dabei helfen, Geräte bestimmten Dateien zuzuordnen, und zwar über Shell-Elemente, die in LNK-Dateien und Registrierungsschlüsseln vorhanden sind.</p>
+                            </div>
+                            <div class="artefakte-sub-autopsy">
+                                <h3>anwendung in Autopsy</h3>
+                                <p>erklärung folgt</p>
+                            </div>
+                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
+                        </div>
+                        <div class="artefakte-sub artefact-hidden">
+                            <h2>Zeitstempel der Verbindungen</h2>
+                            <div class="artefakte-sub-description">
+                                <h3>Beschreibung</h3>
+                                <p>Jedes Mal, wenn ein USB-Gerät an ein System angeschlossen wird, wird dieser Vorgang protokolliert. Beim ersten Anschluss eines USB-Geräts an ein System wird versucht, den Treiber zu installieren, was ebenfalls protokolliert wird. Da jedoch die Nachweise für jeden einzelnen Anschluss im Laufe der Zeit wahrscheinlich nicht aufbewahrt werden, stünde der vollständige Verlauf der USB-Geräteanschlüsse bei einer Untersuchung nicht zur Analyse zur Verfügung.</p>
+                            </div>
+                            <div class="artefakte-sub-location">
+                                <h3>Fundort</h3>
+                                <ul>
+                                    <li>
+                                        <strong>SYSTEM\CurrentControlSet\Enum\USB\Disk&Ven_&Prod_\&lt;iSerial#&gt;\Properties\{83da6326-97a6-4088-9453-a19231573b29}\####</strong>
+                                        <br> - 0065 – Erste Verbindung
+                                        <br> - 0066 – Letzte Verbindung
+                                        <br> - 0067 – Letzte Trennung
+                                    </li>
+                                    <li><strong>C:\Windows\inf\setupapi.dev.log</strong> – Installation des Plug-and-Play-Treibers (nur beim ersten Anschluss)</li>
+                                    <li>
+                                        <strong>C:\Windows\System32\winevt\logs\System.evtx</strong>
+                                        <br> - <strong>Event IDs 20001, 20003</strong> – Versuch, einen Plug-and-Play-Treiber zu installieren (nur bei der ersten Verbindung)
+                                    </li>
+                                    <li>
+                                        <strong>C:\Windows\System32\winevt\logs\Microsoft-Windows-Partition%4Diagnostic.evtx</strong>
+                                        <br> - Bei jedem Anschließen bzw. Trennen eines Geräts wird die Ereignis-ID 1006 protokolliert
+                                        <br> - Das Protokoll wird bei größeren Betriebssystem-Updates gelöscht
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-interpretation">
+                                <h3>Interpretation</h3>
+
+                                <ul>
+                                    <li>Zeitstempel in der Registrierungsdatenbank werden im 64-Bit-FILETIME-Format von Windows in UTC gespeichert</li>
+                                    <li>Die Datei „setupapi.dev.log“ speichert Zeitstempel in der lokalen Zeitzone.</li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-autopsy">
+                                <h3>anwendung in Autopsy</h3>
+                                <p>erklärung folgt</p>
+                            </div>
+                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
+                        </div>
+                        <div class="artefakte-sub artefact-hidden">
+                            <h2>Verwendung von USB-Geräten – Shell-Elemente</h2>
+                            <div class="artefakte-sub-description">
+                                <h3>Beschreibung</h3>
+                                <p>Windows erstellt automatisch Verknüpfungsdateien und Sprunglisten, indem es die von einem Benutzer geöffneten Dateien und Ordner sowie Informationen über das Laufwerk, von dem aus auf diese zugegriffen wurde, erfasst. Dazu gehören auch Dateien und Ordner, auf die über Wechseldatenträger zugegriffen wurde, was als Nachweis für die Nutzung von USB-Geräten dient.</p>
+                            </div>
+                            <div class="artefakte-sub-location">
+                                <h3>Fundort</h3>
+                                <ul>
+                                    <li><strong>%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Recent\</strong></li>
+                                    <li><strong>%USERPROFILE%\AppData\Roaming\Microsoft\Office\Recent\</strong></li>
+                                </ul>
+                                <p>Beachte, dass dies die Hauptspeicherorte für LNK-Dateien sind. Sie können jedoch auch an anderen Orten zu finden sein.</p>
+                            </div>
+                            <div class="artefakte-sub-interpretation">
+                                <h3>Interpretation</h3>
+
+                                <ul>
+                                    <li>Die Daten der Shell-Element-Zieldatei (eingebettet) umfassen Informationen zum Datenträger (Name, Seriennummer des Datenträgers) sowie Zeitstempel der Objektzugriffe.</li>
+                                </ul>
+                            </div>
+                            <div class="artefakte-sub-autopsy">
+                                <h3>anwendung in Autopsy</h3>
+                                <p>erklärung folgt</p>
+                            </div>
+                            <button onclick="hideArtefactDetails(this)"><p>aufdecken</p><p>zudecken</p></button>
+                        </div>
                     </div>
                 </div>
             </div>

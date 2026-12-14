@@ -1217,6 +1217,7 @@ img {
 
         
 .artefakte-cat{
+    margin: 5px;
     margin-left: 1rem;
     border: 1px;
     border-top: 5px;
@@ -1259,17 +1260,63 @@ img {
     color: lime;
 }
 
+.artefakte-cat-system-information{
+    border-color: purple;
+    background: linear-gradient(90deg, #88008840 0% , #88008830 33%, #88008820 66%, #88008810 100%);
+}
+
+.artefakte-cat-system-information > h1{
+    background-color: purple;
+}
+
+.artefakte-cat-system-information > div > div > h2{
+    text-align: center;
+    color: purple;
+}
+
+.artefakte-cat-deleted-items-file-existence{
+    border-color: gray;
+    background: linear-gradient(90deg, #88888840 0% , #88888830 33%, #88888820 66%, #88888810 100%);
+}
+
+.artefakte-cat-deleted-items-file-existence > h1{
+    background-color: gray;
+}
+
+.artefakte-cat-deleted-items-file-existence > div > div > h2{
+    text-align: center;
+    color: gray;
+}
+
+.artefakte-cat-external-device-usb-usage{
+    border-color: #2876bd;
+    background: linear-gradient(90deg, #2876bd40 0% , #2876bd30 33%, #2876bd20 66%, #2876bd10 100%);
+}
+
+.artefakte-cat-external-device-usb-usage > h1{
+    background-color: #2876bd;
+}
+
+.artefakte-cat-external-device-usb-usage > div > div > h2{
+    text-align: center;
+    color: #2876bd;
+}
+
 .artefakte-sub-container{
     display: grid;
     gap: 1rem;
     grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    margin-bottom: 5px;
 }
 
 .artefakte-sub.artefact-used > h2 {
     background-color: #ffff0099;
 }
 
-.artefakte-sub.artefact-hidden > .artefakte-sub-location, .artefakte-sub.artefact-hidden > .artefakte-sub-interpretation, .artefakte-sub.artefact-hidden > button > p:last-child{
+.artefakte-sub.artefact-hidden > .artefakte-sub-location,
+.artefakte-sub.artefact-hidden > .artefakte-sub-interpretation,
+.artefakte-sub.artefact-hidden > .artefakte-sub-autopsy,
+.artefakte-sub.artefact-hidden > button > p:last-child{
     display: none;
 }
 
