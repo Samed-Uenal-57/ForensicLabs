@@ -787,6 +787,60 @@ img {
     color: #94a3b8;
 }
 
+.scenarioStructuredAnswer {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.scenarioStructuredAnswer h5 {
+    color: #0f172a;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.scenarioAnswerGroup {
+    display: grid;
+    gap: 0.7rem;
+}
+
+.scenarioEvidenceFields {
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.scenarioStructuredAnswer .scenarioEvidenceField label {
+    color: #334155;
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.scenarioStructuredAnswer input,
+.scenarioStructuredAnswer textarea {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    color: #1e293b;
+    font: inherit;
+    line-height: 1.6;
+    padding: 0.7rem 0.85rem;
+    width: 100%;
+}
+
+.scenarioStructuredAnswer textarea {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+.scenarioStructuredAnswer input:focus-visible,
+.scenarioStructuredAnswer textarea:focus-visible {
+    border-color: #0ea5e9;
+    outline: 3px solid rgba(14, 165, 233, 0.2);
+}
+
 @media (max-width: 768px) {
     .scenarioContainer,
     .scenarioStep {

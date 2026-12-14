@@ -226,7 +226,7 @@
                     <h3>Modul: MFTECmd</h3>
                     <p>Parser für NTFS Dateisysteme, wie z.B. MFT, UsnJrnl, usw.</p>
                     <p>Link zum Modul: <a href="https://github.com/EricZimmerman/MFTECmd">MFTECmd</a></p>
-                    <p>Dieses Modul erkennt am Inhalt den Dateityp und extrahiert das Resultat entweder in eine CSV- oder JSON-Datei.</p>
+                    <p>Dieses Modul erkennt am Inhalt den Dateityp und extrahiert das Resultat entweder in eine CSV- oder JSON-Datei.</p> <br>
                     <h3>Wie benutzt man das Modul?</h3>
                     <p>
                         Zuerst muss man das Modul herunterladen und danach das Kommandozeilenbefehl öffnen <br>
@@ -234,7 +234,7 @@
                         In unserem Fall: MFTECmd.exe -f "C:Pfad in dem die Datei liegt" --csv "C: Pfad in dem die CSV-Datei gespeichert werden soll" --csvf "Dateiname.csv" <br>
                         So wird aus der unleserlichen Datei eine CSV-Datei erstellt, die man in Excel öffnen kann. <br>
                         Jetzt kann man die Daten formatieren und je nach Wunsch sortieren und analysieren.
-                        
+
                     </p>
                 </div>
             </div>
@@ -689,9 +689,29 @@
                             <p>Finde Benutzer und das zugehörige Betriebsssystem heraus.</p>
                         </section>
 
-                        <section class="scenarioPanel scenarioAnswer">
-                            <label for="scenario-usb-answer"><i class="fa-solid fa-pen-to-square"></i> Deine Antwort</label>
-                            <textarea id="scenario-usb-answer" name="scenario-usb-answer" rows="8" placeholder="Dokumentiere hier deine Auswertung und die verwendeten Belege …"></textarea>
+                        <section class="scenarioPanel scenarioAnswer scenarioStructuredAnswer">
+                            <h4><i class="fa-solid fa-pen-to-square"></i> Deine Antwort</h4>
+                            <div class="scenarioAnswerGroup">
+                                <h5>1. Gesammelte Belege &amp; Funde</h5>
+                                <div class="scenarioEvidenceFields">
+                                    <div class="scenarioEvidenceField">
+                                        <label for="scenario-section-1-user">Benutzer</label>
+                                        <input id="scenario-section-1-user" name="scenario-section-1-user" type="text" placeholder="Benutzername eintragen">
+                                    </div>
+                                    <div class="scenarioEvidenceField">
+                                        <label for="scenario-section-1-os-build">OS / Build</label>
+                                        <input id="scenario-section-1-os-build" name="scenario-section-1-os-build" type="text" placeholder="Betriebssystem und Build eintragen">
+                                    </div>
+                                    <div class="scenarioEvidenceField">
+                                        <label for="scenario-section-1-location">Fundort</label>
+                                        <input id="scenario-section-1-location" name="scenario-section-1-location" type="text" placeholder="Fundstelle in Autopsy eintragen">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="scenarioAnswerGroup">
+                                <h5>2. Kurze Einordnung / Schlussfolgerung</h5>
+                                <textarea id="scenario-section-1-conclusion" name="scenario-section-1-conclusion" rows="4" placeholder="Was lässt sich aus den Belegen ableiten? Begründe deine Einschätzung."></textarea>
+                            </div>
                         </section>
 
                         <details class="scenarioHints scenarioSampleAnswer">
