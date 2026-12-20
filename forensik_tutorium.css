@@ -82,41 +82,6 @@ img {
     text-align: center;
 }
 
-.progressPanel {
-    display: none;
-}
-
-.progressCopy {
-    text-align: right;
-}
-
-.progressLabel {
-    color: #94a3b8;
-    font-size: 0.75rem;
-}
-
-.progressText {
-    color: #38bdf8;
-    font-size: 0.875rem;
-    font-weight: 600;
-}
-
-.progressTrack {
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
-    border-radius: 9999px;
-    height: 0.75rem;
-    overflow: hidden;
-    width: 8rem;
-}
-
-.progressBar {
-    background: linear-gradient(90deg, #0ea5e9, #a855f7);
-    height: 100%;
-    transition: width 0.5s ease;
-    width: 0;
-}
-
 .pageMain {
     display: flex;
     flex: 1 0 auto;
@@ -396,6 +361,19 @@ img {
     margin-top: 1.5rem;
 }
 
+.scenarioExportActions {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.scenarioSolutionLink {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.4rem;
+    margin-left: auto;
+    text-decoration: none;
+}
+
 .exerciseButton {
     background: transparent;
     border: 1px solid #cbd5e1;
@@ -558,6 +536,10 @@ img {
     .exerciseActions {
         align-items: stretch;
         flex-direction: column;
+    }
+
+    .scenarioSolutionLink {
+        margin-left: 0;
     }
 
     .exerciseButton,
@@ -1175,14 +1157,6 @@ img {
         position: absolute;
         transform: translateX(-50%);
         white-space: nowrap;
-    }
-}
-
-@media (min-width: 768px) {
-    .progressPanel {
-        align-items: center;
-        display: flex;
-        gap: 1rem;
     }
 }
 

@@ -14,15 +14,6 @@
                 <img src="bilder/hsalbsig.png" alt="Hochschule Albstadt-Sigmaringen" class="headerLogo">
             </div>
             <h1 class="pageTitle">Digital Forensics Tutorium</h1>
-            <div class="progressPanel">
-                <div class="progressCopy">
-                    <div class="progressLabel">Lernfortschritt</div>
-                    <div class="progressText" id="learning-progress-text">0% abgeschlossen</div>
-                </div>
-                <div class="progressTrack">
-                    <div id="learning-progress-bar" class="progressBar"></div>
-                </div>
-            </div>
         </div>
     </header>
 
@@ -1001,16 +992,55 @@
                             </div>
                         </section>
 
-                        <details class="scenarioHints scenarioSampleAnswer">
-                            <summary>Musterantwort zum Vergleichen anzeigen</summary>
+                    </article>
+                </div>
+            </div>
+
+            <div class="scenarioContainer">
+                <div class="scenarioSteps" aria-label="Schritte des Szenarios">
+                    <article class="scenarioStep" aria-labelledby="scenario-section-4-heading">
+                        <div class="scenarioStepHeader">
+                            <span class="stepNumber">ABSCHNITT 2</span>
+                            <h3 id="scenario-section-4-heading">Papierkorb</h3>
+                        </div>
+
+                        <div class="scenarioFacts">
+                            <section class="scenarioPanel">
+                                <h4><i class="fa-solid fa-magnifying-glass"></i> Tatverdacht</h4>
+                                <p>Max soll die verdächtigen Dateien gelöscht haben.</p>
+                            </section>
+                            <section class="scenarioPanel">
+                                <h4><i class="fa-solid fa-bullseye"></i> Ziel</h4>
+                                <p>Prüfen, ob die Dateien noch existieren oder ob sie gelöscht wurden.</p>
+                            </section>
+                        </div>
+
+                        <details class="scenarioHints">
+                            <summary>Hinweise zu den Fundorten anzeigen</summary>
                             <div class="scenarioHintContent">
-                                <p class="scenarioAnswerPlaceholder">
-                                    Betriebssystem: Windows 10 26H2 (Der Wert wird bei einem Upgrade nicht geändert, da Windows 11 auf Windows 10 aufbaut) <br>
-                                    Benutzer: max <br>
-                                    Pfad: C:\WINDOWS
-                                </p>
+                                <p>Suche in Autopsy in der untersuchten Windows-Datenquelle nach diesen Artefakten:</p>
+                                <ul>
+                                    <li><code>img/$Recycle.Bin</code> – Pfad zum Papierkorb</li>
+                                </ul>
                             </div>
                         </details>
+
+                        <section class="scenarioPanel scenarioTask">
+                            <h4><i class="fa-solid fa-list-check"></i> Aufgabe</h4>
+                            <p>Untersuche das verfügbare Artefakt. Halte fest, ob Dateien noch existieren.</p>
+                        </section>
+
+                        <section class="scenarioPanel scenarioAnswer scenarioStructuredAnswer">
+                            <h4><i class="fa-solid fa-pen-to-square"></i> Deine Antwort</h4>
+                            <div class="scenarioAnswerGroup">
+                                <h5>1. Gesammelte Belege &amp; Funde</h5>
+                            </div>
+                            <div class="scenarioAnswerGroup">
+                                <h5>Schlussfolgerung</h5>
+                                <textarea id="scenario-section-4-conclusion" name="scenario-section-4-conclusion" rows="4" placeholder="Was lässt sich aus dem Papierkorb ableiten? Begründe mit Fundstellen."></textarea>
+                            </div>
+                        </section>
+
                     </article>
                 </div>
             </div>
@@ -1019,7 +1049,7 @@
                 <div class="scenarioSteps" aria-label="Schritte des Szenarios">
                     <article class="scenarioStep" aria-labelledby="scenario-section-2-heading">
                         <div class="scenarioStepHeader">
-                            <span class="stepNumber">ABSCHNITT 2</span>
+                            <span class="stepNumber">ABSCHNITT 3</span>
                             <h3 id="scenario-section-2-heading">Ordner- und Dateizugriffe</h3>
                         </div>
 
@@ -1033,6 +1063,7 @@
                                 <p>Finde heraus, ob Max verdächtige Dateien oder Ordner geöffnet hat.</p>
                             </section>
                         </div>
+
                         <details class="scenarioHints">
                             <summary>Hinweise zu den Fundorten anzeigen</summary>
                             <div class="scenarioHintContent">
@@ -1044,19 +1075,13 @@
                             </div>
                         </details>
 
-                        <section class="scenarioPanel">
-                            <h4><i class="fa-solid fa-lightbulb"></i> Spurenhinweis</h4>
-                            <p>In der Datei <strong>Mallorca.txt</strong> sind folgende Dateinamen aufgeführt:</p>
-                            <ul>
-                                <li>Kundendaten.txt</li>
-                                <li>Mitarbeiter.txt</li>
-                                <li>Finanzdaten.txt</li>
-                            </ul>
-                        </section>
-
                         <section class="scenarioPanel scenarioTask">
                             <h4><i class="fa-solid fa-list-check"></i> Aufgabe</h4>
-                            <p>Welche verdächtigen Dateien oder Ordner hat Max geöffnet? Notiere auch die in den Artefakten angegebenen Pfade.</p>
+                            <p>
+                                Welche verdächtigen Dateien oder Ordner hat Max geöffnet? Notiere auch die in den Artefakten angegebenen Pfade. <br>
+                                Fällt in dem Artefakt ein Pfad auf?
+
+                            </p>
                         </section>
 
                         <section class="scenarioPanel scenarioAnswer scenarioStructuredAnswer">
@@ -1084,177 +1109,15 @@
                             </div>
                         </section>
 
-                        <details class="scenarioHints scenarioSampleAnswer">
-                            <summary>Musterantwort zum Vergleichen anzeigen</summary>
-                            <div class="scenarioHintContent">
-                                <p class="scenarioAnswerPlaceholder">
-                                    <strong>Verdächtige Dateien:</strong><br>
-                                    Kundendaten.txt – C:\Users\max\Desktop\Arbeit\Privat\<br>
-                                    Mitarbeiter.txt – C:\Users\max\Desktop\Arbeit\Privat\<br>
-                                    Finanzdaten.txt – C:\Users\max\Desktop\Arbeit\Privat\<br>
-                                    Mallorca.txt – C:\Users\max\Desktop\Urlaubsfotos\<br><br>
-                                    <strong>Verdächtiger Ordner:</strong> Urlaubsfotos<br>
-                                    <strong>Einordnung:</strong> Auffällig ist der unbekannte Laufwerksbuchstabe E:, unter dem der Ordner Urlaubsfotos liegt.
-                                </p>
-                            </div>
-                        </details>
                     </article>
                 </div>
             </div>
-
+            
             <div class="scenarioContainer">
-                <div class="scenarioSteps" aria-label="Schritte des Szenarios">
-                    <article class="scenarioStep" aria-labelledby="scenario-section-3-heading">
-                        <div class="scenarioStepHeader">
-                            <span class="stepNumber">ABSCHNITT 3</span>
-                            <h3 id="scenario-section-3-heading">Dateibewegungen und Grenzen im Dateisystem</h3>
-                        </div>
-
-                        <div class="scenarioFacts">
-                            <section class="scenarioPanel">
-                                <h4><i class="fa-solid fa-magnifying-glass"></i> Tatverdacht</h4>
-                                <p>Die Dateien wurden nicht in einem Ordner erstellt und bearbeitet.</p>
-                            </section>
-                            <section class="scenarioPanel">
-                                <h4><i class="fa-solid fa-bullseye"></i> Ziel</h4>
-                                <p>Finde heraus, ob Max tatsächlich alle Dateien im Ordner hatte.</p>
-                            </section>
-                        </div>
-
-                        <details class="scenarioHints">
-                            <summary>Hinweise zu den Fundorten anzeigen</summary>
-                            <div class="scenarioHintContent">
-                                <p>Suche in Autopsy in der untersuchten Windows-Datenquelle nach diesen Artefakten:</p>
-                                <ul>
-                                    <li><code>C:\$Extend\$UsnJrnl:$J</code> - Zeichnet Metadaten der Dateien auf. <br> 
-                                        <strong>Alle Einträge besitzen:</strong> <br>
-                                        Dateiname- und endungen <br>
-                                        Eintragsnummer <br>
-                                        Eintragsnummer des übergeordneten Ordners <br>
-                                        Änderungszeitpunkt <br>
-                                        Modifikation
-                                    </li>
-                                    <li><code>C:\$MFT</code> - Jede Datei und jeder Ordner hat einen Eintrag in der MFT. Die Einträge können aber überschrieben werden!</li>
-                                </ul>
-                            </div>
-                        </details>
-
-                        <section class="scenarioPanel scenarioTask">
-                            <h4><i class="fa-solid fa-list-check"></i> Aufgabe</h4>
-                            <p>Sind alle verdächtigen Dateien in einem Ordner gespeichert?</p>
-                        </section>
-
-                        <section class="scenarioPanel scenarioAnswer scenarioStructuredAnswer">
-                            <h4><i class="fa-solid fa-pen-to-square"></i> Deine Antwort</h4>
-                            <div class="scenarioAnswerGroup">
-                                <h5>1. Gesammelte Belege &amp; Funde</h5>
-                                <div class="scenarioEvidenceFields">
-                                    <div class="scenarioEvidenceField">
-                                        <label for="scenario-section-3-files">Verdächtige Dateien</label>
-                                        <input id="scenario-section-3-files" name="scenario-section-3-files" type="text" placeholder="Dateinamen eintragen">
-                                    </div>
-                                    <div class="scenarioEvidenceField">
-                                        <label for="scenario-section-3-folder">Gemeinsamer Ordner</label>
-                                        <input id="scenario-section-3-folder" name="scenario-section-3-folder" type="text" placeholder="Ordner und Pfad eintragen">
-                                    </div>
-                                    <div class="scenarioEvidenceField">
-                                        <label for="scenario-section-3-timeline">Zeitliche Hinweise</label>
-                                        <input id="scenario-section-3-timeline" name="scenario-section-3-timeline" type="text" placeholder="Relevante Zeitpunkte eintragen">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="scenarioAnswerGroup">
-                                <h5>2. Kurze Einordnung / Schlussfolgerung</h5>
-                                <textarea id="scenario-section-3-conclusion" name="scenario-section-3-conclusion" rows="4" placeholder="Was zeigen $UsnJrnl und MFT? Begründe deine Einschätzung."></textarea>
-                            </div>
-                        </section>
-
-                        <details class="scenarioHints scenarioSampleAnswer">
-                            <summary>Musterantwort zum Vergleichen anzeigen</summary>
-                            <div class="scenarioHintContent">
-                                <p class="scenarioAnswerPlaceholder">Ja, aber erst zu einem späteren Zeitpunkt.</p>
-                            </div>
-                        </details>
-
-                        <section class="quizQuestion scenarioMftQuiz" aria-labelledby="scenario-mft-question">
-                            <h3 id="scenario-mft-question">Gibt es in der MFT Hinweise auf das Verschieben von Dateien, oder wurden die Dateieinträge bereits gelöscht?</h3>
-                            <div class="quizAnswers">
-                                <button type="button" class="quizAnswer" data-mft-answer="correct">Die MFT kann noch Hinweise in Dateimetadaten liefern. Gelöschte Einträge können bis zur Wiederverwendung ihres Speicherplatzes erhalten bleiben; ein vollständiges Verschiebeprotokoll enthält die MFT aber nicht.</button>
-                                <button type="button" class="quizAnswer" data-mft-answer="incorrect">Die MFT speichert für jede Datei immer ein vollständiges Protokoll mit altem und neuem Pfad.</button>
-                                <button type="button" class="quizAnswer" data-mft-answer="incorrect">Gelöschte Dateieinträge werden sofort vollständig entfernt und können nie mehr untersucht werden.</button>
-                            </div>
-                            <p class="quizAnswerFeedback" data-mft-feedback role="status" aria-live="polite"></p>
-                        </section>
-                    </article>
-                </div>
-            </div>
-
-             <div class="scenarioContainer">
                 <div class="scenarioSteps" aria-label="Schritte des Szenarios">
                     <article class="scenarioStep" aria-labelledby="scenario-section-4-heading">
                         <div class="scenarioStepHeader">
                             <span class="stepNumber">ABSCHNITT 4</span>
-                            <h3 id="scenario-section-4-heading">Papierkorb</h3>
-                        </div>
-
-                        <div class="scenarioFacts">
-                            <section class="scenarioPanel">
-                                <h4><i class="fa-solid fa-magnifying-glass"></i> Tatverdacht</h4>
-                                <p>Max soll die verdächtigen Dateien gelöscht haben.</p>
-                            </section>
-                            <section class="scenarioPanel">
-                                <h4><i class="fa-solid fa-bullseye"></i> Ziel</h4>
-                                <p>Prüfen, ob die Dateien noch existieren oder ob sie gelöscht wurden.</p>
-                            </section>
-                        </div>
-
-                        <details class="scenarioHints">
-                            <summary>Hinweise zu den Fundorten anzeigen</summary>
-                            <div class="scenarioHintContent">
-                                <p>Suche in Autopsy in der untersuchten Windows-Datenquelle nach diesen Artefakten:</p>
-                                <ul>
-                                    <li><code>img/$Recycle.Bin</code> – Pfad zum Papierkorb</li>
-                                </ul>
-                            </div>
-                        </details>
-
-                        <section class="scenarioPanel scenarioTask">
-                            <h4><i class="fa-solid fa-list-check"></i> Aufgabe</h4>
-                            <p>Untersuche das verfügbare Artefakt. Halte fest, ob die Dateien noch existieren.</p>
-                        </section>
-
-                        <section class="scenarioPanel scenarioAnswer scenarioStructuredAnswer">
-                            <h4><i class="fa-solid fa-pen-to-square"></i> Deine Antwort</h4>
-                            <div class="scenarioAnswerGroup">
-                                <h5>1. Gesammelte Belege &amp; Funde</h5>
-                            </div>
-                            <div class="scenarioAnswerGroup">
-                                <h5>Schlussfolgerung</h5>
-                                <textarea id="scenario-section-4-conclusion" name="scenario-section-4-conclusion" rows="4" placeholder="Was lässt sich aus dem Papierkorb ableiten? Begründe mit Fundstellen."></textarea>
-                            </div>
-                        </section>
-
-                        <details class="scenarioHints scenarioSampleAnswer">
-                            <summary>Musterantwort zum Vergleichen anzeigen</summary>
-                            <div class="scenarioHintContent">
-                                <p class="scenarioAnswerPlaceholder">
-                                    Wir haben in dem Fall nur den Urlaubsfotos-Ordner. Hier ist aber nur der Name und Metadaten sichtbar, da wir nur die $I haben.
-                                    Die $R-Datei ist nicht mehr vorhanden. Daraus lässt sich schließen, dass die Dateien gelöscht wurden. <br>
-                                    Man müsste im nicht belegten Speicher nach dem Inhalt suchen.
-
-                                </p>
-                            </div>
-                        </details>
-                    </article>
-                </div>
-            </div>
-
-
-            <div class="scenarioContainer">
-                <div class="scenarioSteps" aria-label="Schritte des Szenarios">
-                    <article class="scenarioStep" aria-labelledby="scenario-section-4-heading">
-                        <div class="scenarioStepHeader">
-                            <span class="stepNumber">ABSCHNITT 5</span>
                             <h3 id="scenario-section-4-heading">Das externe Laufwerk</h3>
                         </div>
 
@@ -1274,15 +1137,17 @@
                             <div class="scenarioHintContent">
                                 <p>Suche in Autopsy in der untersuchten Windows-Datenquelle nach diesen Artefakten:</p>
                                 <ul>
-                                    <li><code>Windows\System32\config\SYSTEM</code> – Registry-Pfad <code>ControlSet00x\Enum\USBSTOR</code> für erkannte USB-Massenspeicher und Gerätekennungen.</li>
-                                    <li><code>Windows\System32\winevt\Logs\System.evtx</code> als ergänzende Quelle, um passende System- und Treiberereignisse zeitlich abzugleichen.</li>
+                                    <li><code>Data Artifacts\USB Device Attached</code>Von Autopsy analysierte Daten zu externen Laufwerken.</li>
+                                    <li><code>Windows\System32\config\SYSTEM\ControlSet00x\Enum\USBSTOR</code> für erkannte USB-Massenspeicher und Gerätekennungen.</li>
+                                    <li><code>Windows\System32\config\SYSTEM\MountedDevices\DosDevices</code></li>
                                 </ul>
                             </div>
                         </details>
 
                         <section class="scenarioPanel scenarioTask">
                             <h4><i class="fa-solid fa-list-check"></i> Aufgabe</h4>
-                            <p>Untersuche die verfügbaren Artefakte. Halte fest, ob ein USB-Stick angeschlossen war und welche Zeitpunkte sich belegen lassen. Begründe deine Einschätzung mit den Fundstellen. Ein nachgewiesener Anschluss allein belegt noch nicht, dass Daten kopiert wurden.</p>
+                            <p>Untersuche die verfügbaren Artefakte. Halte fest, ob ein USB-Stick angeschlossen war und welche Zeitpunkte sich belegen lassen. Begründe deine Einschätzung mit den Fundstellen. 
+                                Ein nachgewiesener Anschluss allein belegt noch nicht, dass Daten kopiert wurden.</p>
                         </section>
 
                         <section class="scenarioPanel scenarioAnswer scenarioStructuredAnswer">
@@ -1295,7 +1160,7 @@
                                         <input id="scenario-section-4-device" name="scenario-section-4-device" type="text" placeholder="Gerätehersteller und Modell eintragen">
                                     </div>
                                     <div class="scenarioEvidenceField">
-                                        <label for="scenario-section-4-id">Gerätekennung</label>
+                                        <label for="scenario-section-4-id">Geräte-ID</label>
                                         <input id="scenario-section-4-id" name="scenario-section-4-id" type="text" placeholder="Gerätekennung eintragen">
                                     </div>
                                     <div class="scenarioEvidenceField">
@@ -1309,20 +1174,73 @@
                                 <textarea id="scenario-section-4-conclusion" name="scenario-section-4-conclusion" rows="4" placeholder="Was lässt sich über den Anschluss ableiten? Begründe mit Fundstellen."></textarea>
                             </div>
                         </section>
-
-                        <details class="scenarioHints scenarioSampleAnswer">
-                            <summary>Musterantwort zum Vergleichen anzeigen</summary>
-                            <div class="scenarioHintContent">
-                                <p class="scenarioAnswerPlaceholder">
-                                    <strong>Hersteller:</strong> Alcor Mirror Corp.<br>
-                                    <strong>Modell:</strong> Flash Drive<br>
-                                    <strong>Gerätekennung:</strong> FF8F3F56<br>
-                                    <strong>Angeschlossen am:</strong> 10.8.2025, 12:56:33
-                                </p>
-                            </div>
-                        </details>
                     </article>
                 </div>
+            </div>
+
+            <div class="scenarioContainer">
+                <div class="scenarioSteps" aria-label="Schritte des Szenarios">
+                    <article class="scenarioStep" aria-labelledby="scenario-section-3-heading">
+                        <div class="scenarioStepHeader">
+                            <span class="stepNumber">ABSCHNITT 5</span>
+                            <h3 id="scenario-section-3-heading">Dateibewegungen und Grenzen im Dateisystem</h3>
+                        </div>
+
+                        <div class="scenarioFacts">
+                            <section class="scenarioPanel">
+                                <h4><i class="fa-solid fa-magnifying-glass"></i> Tatverdacht</h4>
+                                <p>Die Dateien wurden nicht in einem Ordner erstellt und bearbeitet.</p>
+                            </section>
+                            <section class="scenarioPanel">
+                                <h4><i class="fa-solid fa-bullseye"></i> Ziel</h4>
+                                <p>Finde heraus, ob Max tatsächlich alle Dateien in einem Ordner hatte.</p>
+                            </section>
+                        </div>
+
+                        <details class="scenarioHints">
+                            <summary>Hinweise zu den Fundorten anzeigen</summary>
+                            <div class="scenarioHintContent">
+                                <p>Suche in Autopsy in der untersuchten Windows-Datenquelle nach diesen Artefakten:</p>
+                                <ul>
+                                    <li><code>C:\$Extend\$UsnJrnl:$J</code> - Zeichnet Metadaten der Dateien auf. <br> 
+                                        <strong>Alle Einträge besitzen:</strong> <br>
+                                        Dateiname- und endungen <br>
+                                        Eintragsnummer <br>
+                                        Eintragsnummer des übergeordneten Ordners <br>
+                                        Änderungszeitpunkt <br>
+                                        Modifikation
+                                    </li>
+                                </ul>
+                            </div>
+                        </details>
+
+                        <section class="scenarioPanel scenarioTask">
+                            <h4><i class="fa-solid fa-list-check"></i> Aufgabe</h4>
+                            <p>Sind alle verdächtigen Dateien in einem Ordner gespeichert?</p>
+                        </section>
+
+                        <section class="scenarioPanel scenarioAnswer scenarioStructuredAnswer">
+                            <h4><i class="fa-solid fa-pen-to-square"></i> Deine Antwort</h4>
+                            <div class="scenarioAnswerGroup">
+                                <h5>Gefundene Informationen und Schlussfolgerung.</h5>
+                                <textarea id="scenario-section-3-conclusion" name="scenario-section-3-conclusion" rows="4" placeholder="Was zeigt das $UsnJrnl? Begründe deine Einschätzung."></textarea>
+                            </div>
+                        </section>
+
+                    </article>
+                </div>
+            </div>
+
+            <div class="exerciseActions scenarioExportActions" aria-label="Szenarioantworten exportieren">
+                <button type="button" class="primaryButton" data-export-scenario="txt">
+                    <i class="fa-solid fa-file-lines" aria-hidden="true"></i> Als TXT speichern
+                </button>
+                <button type="button" class="exerciseButton" data-export-scenario="md">
+                    <i class="fa-brands fa-markdown" aria-hidden="true"></i> Als Markdown speichern
+                </button>
+                <a class="primaryButton scenarioSolutionLink" href="musterloesung.html">
+                    <i class="fa-solid fa-book-open" aria-hidden="true"></i> Musterlösung ansehen
+                </a>
             </div>
 
         </section>

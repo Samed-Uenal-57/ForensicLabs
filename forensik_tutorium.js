@@ -1,9 +1,5 @@
 const chapters = ['theory', 'technical', 'artifacts', 'exercises', 'scenario'];
 
-const state = {
-    visited: new Set()
-};
-
 let draggedItemId = null;
 
 const exerciseSolutions = {
@@ -95,15 +91,6 @@ function switchTab(chapterId) {
         const isActive = button.id === `chapter-tab-${chapterId}`;
         button.setAttribute('aria-selected', String(isActive));
     });
-
-    state.visited.add(chapterId);
-    updateProgress();
-}
-
-function updateProgress() {
-    const percentage = Math.round((state.visited.size / chapters.length) * 100);
-    document.getElementById('learning-progress-bar').style.width = `${percentage}%`;
-    document.getElementById('learning-progress-text').innerText = `${percentage}% abgeschlossen`;
 }
 
 function showFeedback(element, message, type) {
@@ -288,6 +275,7 @@ function answerMftQuestion(button) {
 
     const quiz = button.closest('.scenarioMftQuiz');
     const isCorrect = button.dataset.mftAnswer === 'correct';
+    quiz.dataset.selectedAnswer = button.textContent.trim();
     quiz.querySelectorAll('[data-mft-answer]').forEach((answerButton) => {
         answerButton.disabled = true;
         if (answerButton.dataset.mftAnswer === 'correct') {
@@ -301,6 +289,113 @@ function answerMftQuestion(button) {
     quiz.querySelector('[data-mft-feedback]').textContent = isCorrect
         ? 'Richtig. Gelöschte MFT-Einträge können erhalten bleiben, bis ihr Speicherplatz wiederverwendet wird. Für konkrete Verschiebeereignisse kann zusätzlich das $UsnJrnl Hinweise liefern.'
         : 'Nicht ganz. Die MFT kann Hinweise enthalten, speichert aber kein vollständiges Verschiebeprotokoll. Gelöschte Einträge können bis zur Wiederverwendung erhalten bleiben.';
+}
+
+function getScenarioAnswers() {
+    return Array.from(document.querySelectorAll('#chapter-content-scenario .scenarioStep')).map((step) => {
+        const heading = step.querySelector('h3');
+        const stepNumber = step.querySelector('.stepNumber');
+        const groups = Array.from(step.querySelectorAll('.scenarioStructuredAnswer .scenarioAnswerGroup')).map((group) => {
+            const groupHeading = group.querySelector('h5');
+            const fields = Array.from(group.querySelectorAll('input, textarea')).map((field) => {
+                const label = field.labels && field.labels.length
+                    ? field.labels[0].textContent.trim()
+                    : '';
+                return {
+                    label,
+                    value: field.value.trim() || '(Keine Eingabe)'
+                };
+            });
+
+            return {
+                heading: groupHeading ? groupHeading.textContent.trim() : 'Antwort',
+                fields
+            };
+        }).filter((group) => group.fields.length > 0);
+
+        const quiz = step.querySelector('.scenarioMftQuiz');
+        return {
+            heading: heading ? heading.textContent.trim() : 'Szenarioabschnitt',
+            number: stepNumber ? stepNumber.textContent.trim() : '',
+            groups,
+            quiz: quiz ? {
+                question: quiz.querySelector('h3').textContent.trim(),
+                answer: quiz.dataset.selectedAnswer || '(Keine Antwort ausgewählt)'
+            } : null
+        };
+    });
+}
+
+function escapeMarkdown(value) {
+    return value.replace(/([\\`*_{}[\]()#+.!|>~-])/g, '\\$1');
+}
+
+function createScenarioExport(format) {
+    const answers = getScenarioAnswers();
+    const lines = format === 'md'
+        ? ['# Forensik-Tutorium – Kapitel 5: Szenario', '']
+        : ['FORENSIK-TUTORIUM – KAPITEL 5: SZENARIO', ''];
+
+    answers.forEach((section) => {
+        if (format === 'md') {
+            lines.push(`## ${escapeMarkdown(section.number)} – ${escapeMarkdown(section.heading)}`, '');
+        } else {
+            lines.push(`${section.number} – ${section.heading}`, '='.repeat(section.heading.length + section.number.length + 3));
+        }
+
+        section.groups.forEach((group) => {
+            if (format === 'md') {
+                lines.push(`### ${escapeMarkdown(group.heading)}`, '');
+                group.fields.forEach((field) => {
+                    const value = escapeMarkdown(field.value).replace(/\n/g, '\n  ');
+                    lines.push(field.label
+                        ? `- **${escapeMarkdown(field.label)}:** ${value}`
+                        : value);
+                });
+                lines.push('');
+            } else {
+                lines.push(group.heading);
+                group.fields.forEach((field) => {
+                    const value = field.value.replace(/\n/g, '\n    ');
+                    lines.push(field.label ? `  ${field.label}: ${value}` : `  ${value}`);
+                });
+                lines.push('');
+            }
+        });
+
+        if (section.quiz) {
+            if (format === 'md') {
+                lines.push(`### MFT-Wissensfrage: ${escapeMarkdown(section.quiz.question)}`, '');
+                lines.push(escapeMarkdown(section.quiz.answer), '');
+            } else {
+                lines.push(`MFT-Wissensfrage: ${section.quiz.question}`);
+                lines.push(`  Antwort: ${section.quiz.answer}`, '');
+            }
+        }
+    });
+
+    return lines.join('\n');
+}
+
+function downloadScenarioAnswers(format) {
+    const content = createScenarioExport(format);
+    const mimeType = format === 'md' ? 'text/markdown;charset=utf-8' : 'text/plain;charset=utf-8';
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    const today = new Date();
+    const date = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, '0'),
+        String(today.getDate()).padStart(2, '0')
+    ].join('-');
+
+    link.href = url;
+    link.download = `forensik-szenario-antworten-${date}.${format}`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function hideArtefactDetails(button) {
@@ -380,6 +475,8 @@ document.addEventListener('DOMContentLoaded', () => {
             checkArtifacts();
         } else if (button.hasAttribute('data-reset-quiz')) {
             renderQuiz();
+        } else if (button.dataset.exportScenario) {
+            downloadScenarioAnswers(button.dataset.exportScenario);
         } else if (button.hasAttribute('data-mft-answer')) {
             answerMftQuestion(button);
         } else if (button.classList.contains('quizAnswer')) {
