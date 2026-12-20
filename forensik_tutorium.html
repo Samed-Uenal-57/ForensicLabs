@@ -239,44 +239,42 @@
                 </div>
             </div>
             <div class="imagePanel">
-                <div class="cardIcon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
-                <h3>Beispiel: Artefaktanalyse in Autopsy</h3>
-                <p>Am Beispiel von „Operating System Information“ wird ein Artefakt in Autopsy gefunden, ausgewertet und eingeordnet.</p>
+                <div class="cardIcon"><i class="fa-solid fa-gears"></i></div>
+                <h3>Ingest-Module: automatische Analyse in Autopsy</h3>
+                <p>Ingest-Module sind Analysebausteine, die eine Datenquelle automatisiert nach bestimmten Informationen und Spuren durchsuchen. Je nach Modul werden zum Beispiel Dateitypen erkannt, bekannte Dateien abgeglichen oder Aktivitäten aus System- und Anwendungsdaten ausgewertet.</p>
                 <div class="stepGrid">
                     <article class="blueStep">
                         <span class="stepNumber">01</span>
-                        <h4>Artefakt finden</h4>
-                        <p><strong>Fundstelle in Autopsy:</strong></p>
-                        <p><code>Data Artifacts &gt; Operating System Information</code></p>
-                        <p><strong>Verwendetes Image:</strong> [Name des Images ergänzen]</p>
+                        <h4>Module auswählen</h4>
+                        <p>Beim Hinzufügen einer Datenquelle öffnet Autopsy die Einstellungen für die Ingest-Module. Aktiviere die Module, die zur Fragestellung passen, und prüfe bei Bedarf ihre jeweiligen Optionen.</p>
                     </article>
                     <article class="purpleStep">
                         <span class="stepNumber">02</span>
-                        <h4>Informationen erfassen</h4>
-                        <ul>
-                            <li>Betriebssystem: [Ergebnis ergänzen]</li>
-                            <li>Version oder Build: [Ergebnis ergänzen]</li>
-                            <li>Weitere relevante Angaben: [Ergebnisse ergänzen]</li>
-                        </ul>
+                        <h4>Analyse ausführen</h4>
+                        <p>Starte den Ingest für die Datenquelle und warte, bis die Verarbeitung abgeschlossen ist. Autopsy zeigt den Fortschritt und meldet, wenn die Module ihre Analyse beendet haben.</p>
                     </article>
                     <article class="amberStep">
                         <span class="stepNumber">03</span>
-                        <h4>Ergebnis einordnen</h4>
-                        <p>[Bedeutung der gefundenen Informationen für die Untersuchung ergänzen]</p>
-                        <p><strong>Beleg:</strong> [Fundstelle oder Screenshot ergänzen]</p>
+                        <h4>Ergebnisse prüfen</h4>
+                        <p>Die Module erzeugen oder ordnen Analyseergebnisse, die anschließend in den Ergebnisbereichen von Autopsy geprüft werden können. Ein Ingest-Modul ist also das Analysewerkzeug; ein Artefakt ist ein mögliches Ergebnis dieser Analyse.</p>
                     </article>
                 </div>
                 <figure class="autopsyScreenshotPlaceholder">
-                    <i class="fa-regular fa-image" aria-hidden="true"></i>
-                    <figcaption>Platz für einen Screenshot aus Autopsy</figcaption>
+                    <img src="bilder/IngestModules.jpg" alt="Screenshot zu den Ingest-Modulen">
+                    <figcaption>Ingest-Module in Autopsy</figcaption>
                 </figure>
+                <div class="amberCard">
+                    <h4>Wichtig</h4>
+                    <p>Wähle Module passend zur Untersuchungsfrage. Nicht jedes Modul findet in jeder Datenquelle Ergebnisse; das hängt unter anderem von den vorhandenen Daten und den Moduleinstellungen ab.</p>
+                </div>
             </div>
+            
         </section>
 
         <section id="chapter-content-artifacts" class="chapterSection" hidden>
             <div class="chapterHeader">
                 <h2><i class="fa-solid fa-box-open"></i> 3. Artefakte</h2>
-                <p>Platzhalter für die Beschreibung, Einordnung und Auswertung relevanter Artefakte.</p>
+                <p>In diesem Kapitel werden die wichtigsten Artefakte veranschaulicht.</p>
             </div>
             <div class="artefakte-main">
                 <h1>Beweismittel für</h1>
@@ -775,6 +773,32 @@
                     </div>
                 </div>
             </div>
+            <div class="imagePanel">
+                <div class="cardIcon"><i class="fa-solid fa-computer"></i></div>
+                <h3>Beispiel: Systeminformationen auswerten</h3>
+                <p>Wir verwenden das Artefakt „System Information“ (in Autopsy je nach Ansicht als „Operating System Information“ bezeichnet). Es enthält Angaben zum Betriebssystem der untersuchten Datenquelle. Solche Informationen werden typischerweise durch das Ingest-Modul „Recent Activity“ ausgewertet.</p>
+                <div class="stepGrid">
+                    <article class="blueStep">
+                        <span class="stepNumber">01</span>
+                        <h4>Ingest vorbereiten</h4>
+                        <p>Aktiviere beim Hinzufügen der Datenquelle das Modul <strong>Recent Activity</strong> und starte den Ingest. Prüfe nach Abschluss in der Ergebnisnavigation den Bereich <code>Data Artifacts &gt; Operating System Information</code>.</p>
+                    </article>
+                    <article class="purpleStep">
+                        <span class="stepNumber">02</span>
+                        <h4>Angaben dokumentieren</h4>
+                        <p>Öffne das Artefakt und notiere die tatsächlich vorhandenen Angaben, zum Beispiel Betriebssystem, Version oder Build sowie Computername. Welche Felder angezeigt werden, hängt von den Daten im Image ab.</p>
+                    </article>
+                    <article class="amberStep">
+                        <span class="stepNumber">03</span>
+                        <h4>Ergebnis einordnen</h4>
+                        <p>Nutze die Angaben, um das untersuchte System zu beschreiben und andere Funde einzuordnen. Dokumentiere Fundstelle und relevante Werte. Systeminformationen allein belegen jedoch nicht, welche Person das Gerät verwendet hat oder wann ein bestimmtes Ereignis stattfand.</p>
+                    </article>
+                </div>
+                <figure class="autopsyScreenshotPlaceholder isEmpty">
+                    <img src="bilder/SystemArtifact.jpg" alt="Screenshot zu dem Beispielartefakt">
+                    <figcaption>Systeminformationen als Artefakt</figcaption>
+                </figure>
+            </div>
         </section>
 
         <section id="chapter-content-exercises" class="chapterSection" hidden>
@@ -949,7 +973,7 @@
 
                         <section class="scenarioPanel scenarioTask">
                             <h4><i class="fa-solid fa-list-check"></i> Aufgabe</h4>
-                            <p>Finde Benutzer und das zugehörige Betriebsssystem heraus.</p>
+                            <p>Finde Benutzer und das zugehörige Betriebssystem heraus.</p>
                         </section>
 
                         <section class="scenarioPanel scenarioAnswer scenarioStructuredAnswer">
@@ -993,10 +1017,10 @@
 
             <div class="scenarioContainer">
                 <div class="scenarioSteps" aria-label="Schritte des Szenarios">
-                    <article class="scenarioStep" aria-labelledby="scenario-usb-heading">
+                    <article class="scenarioStep" aria-labelledby="scenario-section-2-heading">
                         <div class="scenarioStepHeader">
                             <span class="stepNumber">ABSCHNITT 2</span>
-                            <h3 id="scenario-usb-heading">Ordner- und Dateizugriffe</h3>
+                            <h3 id="scenario-section-2-heading">Ordner- und Dateizugriffe</h3>
                         </div>
 
                         <div class="scenarioFacts">
@@ -1009,12 +1033,6 @@
                                 <p>Finde heraus, ob Max verdächtige Dateien oder Ordner geöffnet hat.</p>
                             </section>
                         </div>
-                        <section class="scenarioPanel scenarioTask">
-                            <h4><i class="fa-solid fa-list-check"></i> Tipps:</h4>
-                            <p>Es wurde eine Datei mit dem Namen "Mallorca.txt" gefunden, in der folgenden Dateinamen aufgeführt sind:</p>
-                            <p>Kundendaten.txt <br> Mitarbeiter.txt <br> Finanzdaten.txt</p>
-                        </section>
-
                         <details class="scenarioHints">
                             <summary>Hinweise zu den Fundorten anzeigen</summary>
                             <div class="scenarioHintContent">
@@ -1026,32 +1044,57 @@
                             </div>
                         </details>
 
-                        <section class="scenarioPanel scenarioTask">
-                            <h4><i class="fa-solid fa-list-check"></i> Aufgabe</h4>
-                            <p>Welche verdächtigen Dateien oder Ordner hat max geöffnet und wo sind diese geöffnet bzw. gespeichert worden?</p>
+                        <section class="scenarioPanel">
+                            <h4><i class="fa-solid fa-lightbulb"></i> Spurenhinweis</h4>
+                            <p>In der Datei <strong>Mallorca.txt</strong> sind folgende Dateinamen aufgeführt:</p>
+                            <ul>
+                                <li>Kundendaten.txt</li>
+                                <li>Mitarbeiter.txt</li>
+                                <li>Finanzdaten.txt</li>
+                            </ul>
                         </section>
 
-                        <section class="scenarioPanel scenarioAnswer">
-                            <label for="scenario-usb-answer"><i class="fa-solid fa-pen-to-square"></i> Deine Antwort</label>
-                            <textarea id="scenario-usb-answer" name="scenario-usb-answer" rows="8" placeholder="Dokumentiere hier deine Auswertung und die verwendeten Belege …"></textarea>
+                        <section class="scenarioPanel scenarioTask">
+                            <h4><i class="fa-solid fa-list-check"></i> Aufgabe</h4>
+                            <p>Welche verdächtigen Dateien oder Ordner hat Max geöffnet? Notiere auch die in den Artefakten angegebenen Pfade.</p>
+                        </section>
+
+                        <section class="scenarioPanel scenarioAnswer scenarioStructuredAnswer">
+                            <h4><i class="fa-solid fa-pen-to-square"></i> Deine Antwort</h4>
+                            <div class="scenarioAnswerGroup">
+                                <h5>1. Gesammelte Belege &amp; Funde</h5>
+                                <div class="scenarioEvidenceFields">
+                                    <div class="scenarioEvidenceField">
+                                        <label for="scenario-section-2-files">Verdächtige Dateien</label>
+                                        <input id="scenario-section-2-files" name="scenario-section-2-files" type="text" placeholder="Dateinamen eintragen">
+                                    </div>
+                                    <div class="scenarioEvidenceField">
+                                        <label for="scenario-section-2-folders">Verdächtige Ordner</label>
+                                        <input id="scenario-section-2-folders" name="scenario-section-2-folders" type="text" placeholder="Ordnernamen eintragen">
+                                    </div>
+                                    <div class="scenarioEvidenceField">
+                                        <label for="scenario-section-2-paths">Fundpfade</label>
+                                        <input id="scenario-section-2-paths" name="scenario-section-2-paths" type="text" placeholder="Pfade aus den Artefakten eintragen">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="scenarioAnswerGroup">
+                                <h5>2. Kurze Einordnung / Schlussfolgerung</h5>
+                                <textarea id="scenario-section-2-conclusion" name="scenario-section-2-conclusion" rows="4" placeholder="Was lässt sich aus den Funden ableiten? Begründe deine Einschätzung."></textarea>
+                            </div>
                         </section>
 
                         <details class="scenarioHints scenarioSampleAnswer">
                             <summary>Musterantwort zum Vergleichen anzeigen</summary>
                             <div class="scenarioHintContent">
                                 <p class="scenarioAnswerPlaceholder">
-                                    Verdächtige Dateien: <br>
-                                    Kundendaten.txt - gespeichert in: C:\Users\max\Desktop\Arbeit\Privat\<br>
-                                    Mitarbeiter.txt - gespeichert in: C:\Users\max\Desktop\Arbeit\Privat\<br>
-                                    Finanzdaten.txt - gespeichert in: C:\Users\max\Desktop\Arbeit\Privat\<br>
-                                    Mallorca.txt - gespeichert in: C:\Users\max\Desktop\Urlaubsfotos\<br>
-                                    <br>
-                                    Verdächtige Ordner: <br>
-                                    Urlaubsfotos
-                                    <br>
-                                    Falls es jemanden schon auffällt: Unbekannte Partitionsbuchstabe E: mit dem verdächtigen Ordner Urlaubsfotos. <br>
-
-                                    
+                                    <strong>Verdächtige Dateien:</strong><br>
+                                    Kundendaten.txt – C:\Users\max\Desktop\Arbeit\Privat\<br>
+                                    Mitarbeiter.txt – C:\Users\max\Desktop\Arbeit\Privat\<br>
+                                    Finanzdaten.txt – C:\Users\max\Desktop\Arbeit\Privat\<br>
+                                    Mallorca.txt – C:\Users\max\Desktop\Urlaubsfotos\<br><br>
+                                    <strong>Verdächtiger Ordner:</strong> Urlaubsfotos<br>
+                                    <strong>Einordnung:</strong> Auffällig ist der unbekannte Laufwerksbuchstabe E:, unter dem der Ordner Urlaubsfotos liegt.
                                 </p>
                             </div>
                         </details>
@@ -1061,10 +1104,10 @@
 
             <div class="scenarioContainer">
                 <div class="scenarioSteps" aria-label="Schritte des Szenarios">
-                    <article class="scenarioStep" aria-labelledby="scenario-usb-heading">
+                    <article class="scenarioStep" aria-labelledby="scenario-section-3-heading">
                         <div class="scenarioStepHeader">
                             <span class="stepNumber">ABSCHNITT 3</span>
-                            <h3 id="scenario-usb-heading">Dateibewegungen und Grenzen im Dateisystem</h3>
+                            <h3 id="scenario-section-3-heading">Dateibewegungen und Grenzen im Dateisystem</h3>
                         </div>
 
                         <div class="scenarioFacts">
@@ -1074,7 +1117,7 @@
                             </section>
                             <section class="scenarioPanel">
                                 <h4><i class="fa-solid fa-bullseye"></i> Ziel</h4>
-                                <p>Finde heraus, ob Max tätsächlich alle Dateien im Ordner hatte.</p>
+                                <p>Finde heraus, ob Max tatsächlich alle Dateien im Ordner hatte.</p>
                             </section>
                         </div>
 
@@ -1101,9 +1144,29 @@
                             <p>Sind alle verdächtigen Dateien in einem Ordner gespeichert?</p>
                         </section>
 
-                        <section class="scenarioPanel scenarioAnswer">
-                            <label for="scenario-usb-answer"><i class="fa-solid fa-pen-to-square"></i> Deine Antwort</label>
-                            <textarea id="scenario-usb-answer" name="scenario-usb-answer" rows="8" placeholder="Dokumentiere hier deine Auswertung und die verwendeten Belege …"></textarea>
+                        <section class="scenarioPanel scenarioAnswer scenarioStructuredAnswer">
+                            <h4><i class="fa-solid fa-pen-to-square"></i> Deine Antwort</h4>
+                            <div class="scenarioAnswerGroup">
+                                <h5>1. Gesammelte Belege &amp; Funde</h5>
+                                <div class="scenarioEvidenceFields">
+                                    <div class="scenarioEvidenceField">
+                                        <label for="scenario-section-3-files">Verdächtige Dateien</label>
+                                        <input id="scenario-section-3-files" name="scenario-section-3-files" type="text" placeholder="Dateinamen eintragen">
+                                    </div>
+                                    <div class="scenarioEvidenceField">
+                                        <label for="scenario-section-3-folder">Gemeinsamer Ordner</label>
+                                        <input id="scenario-section-3-folder" name="scenario-section-3-folder" type="text" placeholder="Ordner und Pfad eintragen">
+                                    </div>
+                                    <div class="scenarioEvidenceField">
+                                        <label for="scenario-section-3-timeline">Zeitliche Hinweise</label>
+                                        <input id="scenario-section-3-timeline" name="scenario-section-3-timeline" type="text" placeholder="Relevante Zeitpunkte eintragen">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="scenarioAnswerGroup">
+                                <h5>2. Kurze Einordnung / Schlussfolgerung</h5>
+                                <textarea id="scenario-section-3-conclusion" name="scenario-section-3-conclusion" rows="4" placeholder="Was zeigen $UsnJrnl und MFT? Begründe deine Einschätzung."></textarea>
+                            </div>
                         </section>
 
                         <details class="scenarioHints scenarioSampleAnswer">
@@ -1126,19 +1189,79 @@
                 </div>
             </div>
 
-
-            <div class="scenarioContainer">
+             <div class="scenarioContainer">
                 <div class="scenarioSteps" aria-label="Schritte des Szenarios">
-                    <article class="scenarioStep" aria-labelledby="scenario-usb-heading">
+                    <article class="scenarioStep" aria-labelledby="scenario-section-4-heading">
                         <div class="scenarioStepHeader">
                             <span class="stepNumber">ABSCHNITT 4</span>
-                            <h3 id="scenario-usb-heading">Das externe Laufwerk</h3>
+                            <h3 id="scenario-section-4-heading">Papierkorb</h3>
                         </div>
 
                         <div class="scenarioFacts">
                             <section class="scenarioPanel">
                                 <h4><i class="fa-solid fa-magnifying-glass"></i> Tatverdacht</h4>
-                                <p>Max soll ein externes Laufwerkt benutzt haben, um Daten zu kopieren.</p>
+                                <p>Max soll die verdächtigen Dateien gelöscht haben.</p>
+                            </section>
+                            <section class="scenarioPanel">
+                                <h4><i class="fa-solid fa-bullseye"></i> Ziel</h4>
+                                <p>Prüfen, ob die Dateien noch existieren oder ob sie gelöscht wurden.</p>
+                            </section>
+                        </div>
+
+                        <details class="scenarioHints">
+                            <summary>Hinweise zu den Fundorten anzeigen</summary>
+                            <div class="scenarioHintContent">
+                                <p>Suche in Autopsy in der untersuchten Windows-Datenquelle nach diesen Artefakten:</p>
+                                <ul>
+                                    <li><code>img/$Recycle.Bin</code> – Pfad zum Papierkorb</li>
+                                </ul>
+                            </div>
+                        </details>
+
+                        <section class="scenarioPanel scenarioTask">
+                            <h4><i class="fa-solid fa-list-check"></i> Aufgabe</h4>
+                            <p>Untersuche das verfügbare Artefakt. Halte fest, ob die Dateien noch existieren.</p>
+                        </section>
+
+                        <section class="scenarioPanel scenarioAnswer scenarioStructuredAnswer">
+                            <h4><i class="fa-solid fa-pen-to-square"></i> Deine Antwort</h4>
+                            <div class="scenarioAnswerGroup">
+                                <h5>1. Gesammelte Belege &amp; Funde</h5>
+                            </div>
+                            <div class="scenarioAnswerGroup">
+                                <h5>Schlussfolgerung</h5>
+                                <textarea id="scenario-section-4-conclusion" name="scenario-section-4-conclusion" rows="4" placeholder="Was lässt sich aus dem Papierkorb ableiten? Begründe mit Fundstellen."></textarea>
+                            </div>
+                        </section>
+
+                        <details class="scenarioHints scenarioSampleAnswer">
+                            <summary>Musterantwort zum Vergleichen anzeigen</summary>
+                            <div class="scenarioHintContent">
+                                <p class="scenarioAnswerPlaceholder">
+                                    Wir haben in dem Fall nur den Urlaubsfotos-Ordner. Hier ist aber nur der Name und Metadaten sichtbar, da wir nur die $I haben.
+                                    Die $R-Datei ist nicht mehr vorhanden. Daraus lässt sich schließen, dass die Dateien gelöscht wurden. <br>
+                                    Man müsste im nicht belegten Speicher nach dem Inhalt suchen.
+
+                                </p>
+                            </div>
+                        </details>
+                    </article>
+                </div>
+            </div>
+
+
+            <div class="scenarioContainer">
+                <div class="scenarioSteps" aria-label="Schritte des Szenarios">
+                    <article class="scenarioStep" aria-labelledby="scenario-section-4-heading">
+                        <div class="scenarioStepHeader">
+                            <span class="stepNumber">ABSCHNITT 5</span>
+                            <h3 id="scenario-section-4-heading">Das externe Laufwerk</h3>
+                        </div>
+
+                        <div class="scenarioFacts">
+                            <section class="scenarioPanel">
+                                <h4><i class="fa-solid fa-magnifying-glass"></i> Tatverdacht</h4>
+                                <p>Max soll ein externes Laufwerk benutzt haben, um Daten zu kopieren.</p>
                             </section>
                             <section class="scenarioPanel">
                                 <h4><i class="fa-solid fa-bullseye"></i> Ziel</h4>
@@ -1162,20 +1285,39 @@
                             <p>Untersuche die verfügbaren Artefakte. Halte fest, ob ein USB-Stick angeschlossen war und welche Zeitpunkte sich belegen lassen. Begründe deine Einschätzung mit den Fundstellen. Ein nachgewiesener Anschluss allein belegt noch nicht, dass Daten kopiert wurden.</p>
                         </section>
 
-                        <section class="scenarioPanel scenarioAnswer">
-                            <label for="scenario-usb-answer"><i class="fa-solid fa-pen-to-square"></i> Deine Antwort</label>
-                            <textarea id="scenario-usb-answer" name="scenario-usb-answer" rows="8" placeholder="Dokumentiere hier deine Auswertung und die verwendeten Belege …"></textarea>
+                        <section class="scenarioPanel scenarioAnswer scenarioStructuredAnswer">
+                            <h4><i class="fa-solid fa-pen-to-square"></i> Deine Antwort</h4>
+                            <div class="scenarioAnswerGroup">
+                                <h5>1. Gesammelte Belege &amp; Funde</h5>
+                                <div class="scenarioEvidenceFields">
+                                    <div class="scenarioEvidenceField">
+                                        <label for="scenario-section-4-device">Hersteller und Modell</label>
+                                        <input id="scenario-section-4-device" name="scenario-section-4-device" type="text" placeholder="Gerätehersteller und Modell eintragen">
+                                    </div>
+                                    <div class="scenarioEvidenceField">
+                                        <label for="scenario-section-4-id">Gerätekennung</label>
+                                        <input id="scenario-section-4-id" name="scenario-section-4-id" type="text" placeholder="Gerätekennung eintragen">
+                                    </div>
+                                    <div class="scenarioEvidenceField">
+                                        <label for="scenario-section-4-time">Anschlusszeitpunkt</label>
+                                        <input id="scenario-section-4-time" name="scenario-section-4-time" type="text" placeholder="Belegten Zeitpunkt eintragen">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="scenarioAnswerGroup">
+                                <h5>2. Kurze Einordnung / Schlussfolgerung</h5>
+                                <textarea id="scenario-section-4-conclusion" name="scenario-section-4-conclusion" rows="4" placeholder="Was lässt sich über den Anschluss ableiten? Begründe mit Fundstellen."></textarea>
+                            </div>
                         </section>
 
                         <details class="scenarioHints scenarioSampleAnswer">
                             <summary>Musterantwort zum Vergleichen anzeigen</summary>
                             <div class="scenarioHintContent">
                                 <p class="scenarioAnswerPlaceholder">
-                                    Device Make: Alcor Mirror Corp. <br>
-                                    Device Model: Flash Drive <br>
-                                    Device ID: FF8F3F56 <br>
-                                    Angeschlossen am: 10.8.2025 12:56:33
-
+                                    <strong>Hersteller:</strong> Alcor Mirror Corp.<br>
+                                    <strong>Modell:</strong> Flash Drive<br>
+                                    <strong>Gerätekennung:</strong> FF8F3F56<br>
+                                    <strong>Angeschlossen am:</strong> 10.8.2025, 12:56:33
                                 </p>
                             </div>
                         </details>
